@@ -144,6 +144,21 @@ h1, h2, h3 { margin: 0; }
 .skeleton { border-radius: 14px; background: linear-gradient(90deg, #F3E6CC 0%, #FAF0DC 50%, #F3E6CC 100%); background-size: 200% 100%; animation: shimmer 1.2s infinite; aspect-ratio: 4 / 5; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
+.price .ask { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--green); }
+.card-tag.rent { background: var(--green); color: #fff; }
+.card-video { position: absolute; bottom: 12px; right: 12px; display: inline-flex; align-items: center; gap: 4px; background: rgba(42, 29, 20, .78); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
+.modal-video { width: 100%; max-height: 520px; margin-top: 12px; border-radius: 12px; background: #000; }
+
+/* Rent + videos */
+.rent { border-top: 1px solid var(--line); }
+.reels { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 260px); gap: 20px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+.reel { margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
+.reel video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; background: #2A1D14; }
+.reel figcaption { display: flex; flex-direction: column; gap: 4px; }
+.reel figcaption button { all: unset; cursor: pointer; font-weight: 600; font-size: 15px; line-height: 1.35; }
+.reel figcaption button:hover { text-decoration: underline; }
+.reel figcaption a { font-size: 14px; font-weight: 600; padding: 6px 0; }
+
 /* How to order */
 .how { background: var(--green); color: var(--green-text); padding: 80px 0; }
 .how h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(30px, 3.4vw, 40px); color: #fff; margin-bottom: 40px; max-width: 720px; line-height: 1.15; }
@@ -288,6 +303,8 @@ h1, h2, h3 { margin: 0; }
         </a>
         <nav class="nav" id="nav" aria-label="Main">
             <a href="#shop">Shop</a>
+            <a href="#rent">Rent</a>
+            <a href="#videos">Videos</a>
             <a href="#custom">Custom orders</a>
             <a href="#how">How to order</a>
             <a href="#faq">FAQ</a>
@@ -371,6 +388,30 @@ h1, h2, h3 { margin: 0; }
             <h3>Nothing matches that search</h3>
             <p>Try “haldi”, “kalash”, “thali” or “gajra”, or <button type="button" class="link-btn" id="resetFilters">show everything</button>.</p>
         </div>
+    </div>
+</section>
+
+<section class="section rent" id="rent" hidden>
+    <div class="wrap">
+        <div class="section-head">
+            <div>
+                <h2>On rent for your ceremony</h2>
+                <p>Big pieces you need for a day, not forever. Ask on WhatsApp for the rent, deposit and free dates.</p>
+            </div>
+        </div>
+        <div class="grid" id="rentGrid"></div>
+    </div>
+</section>
+
+<section class="section section-soft" id="videos" hidden>
+    <div class="wrap">
+        <div class="section-head">
+            <div>
+                <h2>See them up close</h2>
+                <p>Short videos of our pots, straight from the workshop. Tap to play.</p>
+            </div>
+        </div>
+        <div class="reels" id="reels"></div>
     </div>
 </section>
 
@@ -491,7 +532,7 @@ h1, h2, h3 { margin: 0; }
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
             Send list on WhatsApp
         </a>
-        <small>We confirm availability, colours and delivery before you pay.</small>
+        <small id="cartNote">We confirm availability, colours and delivery before you pay.</small>
     </div>
 </aside>
 
@@ -511,6 +552,7 @@ const STORE = {
 
 const CATEGORIES = [
     { id: "all", label: "All" },
+    { id: "rental", label: "For rent" },
     { id: "pots", label: "Kalash & pots" },
     { id: "floral", label: "Floral jewellery" },
     { id: "garlands", label: "Varmala & gajra" },
@@ -545,12 +587,22 @@ function colourOf(p) {
     return img.color || "As shown";
 }
 
+function hasPrice(p) { return Number(p.price) > 0; }
+function isRental(p) { return p.rental === true || p.category === "rental"; }
+
+function priceHTML(p) {
+    if (hasPrice(p)) return '<div class="price"><strong>' + money(p.price) + '</strong><span>' + esc(p.priceNote) + '</span></div>';
+    return '<div class="price"><span class="ask">' + (isRental(p) ? "Rent price on request" : "Price on request") + '</span>' +
+        (p.priceNote && !isRental(p) ? '<span>' + esc(p.priceNote) + '</span>' : "") + '</div>';
+}
+
 function itemMessage(p) {
-    return "Namaste! I'd like to order this from " + STORE.name + ":\n\n" +
+    const price = hasPrice(p) ? money(p.price) + (p.priceNote ? " (" + p.priceNote + ")" : "") : "please share the price";
+    return "Namaste! I'd like to " + (isRental(p) ? "rent" : "order") + " this from " + STORE.name + ":\n\n" +
         "Product: " + p.title + "\n" +
         "Colour / option: " + colourOf(p) + "\n" +
-        "Price: " + money(p.price) + (p.priceNote ? " (" + p.priceNote + ")" : "") + "\n\n" +
-        "Please confirm availability and delivery time.";
+        "Price: " + price + "\n\n" +
+        (isRental(p) ? "Please share the rent, deposit and the dates it is free." : "Please confirm availability and delivery time.");
 }
 
 /* ---------- Cart (saved in this browser) ---------- */
@@ -597,26 +649,34 @@ function renderCart() {
         return;
     }
     let total = 0;
+    let unpriced = 0;
     body.innerHTML = cart.map((c, i) => {
         const p = PRODUCTS.find((x) => x.id === c.id);
         if (!p) return "";
         const img = p.images.find((im) => im.color === c.color) || p.images[0] || {};
-        const sub = p.price * c.qty;
+        const sub = (Number(p.price) || 0) * c.qty;
         total += sub;
+        if (!hasPrice(p)) unpriced += 1;
+        const each = hasPrice(p) ? money(p.price) + " each" : (isRental(p) ? "On rent · price on request" : "Price on request");
         return '<div class="line-item">' +
             '<img src="' + esc(img.url) + '" alt="">' +
             '<div><h3>' + esc(p.title) + '</h3>' +
-            '<div class="line-meta">' + esc(c.color) + ' · ' + money(p.price) + ' each</div>' +
+            '<div class="line-meta">' + esc(c.color) + ' · ' + each + '</div>' +
             '<div class="line-row"><span class="stepper">' +
             '<button type="button" data-qty="-1" data-i="' + i + '" aria-label="One less">−</button>' +
             '<span>' + c.qty + '</span>' +
             '<button type="button" data-qty="1" data-i="' + i + '" aria-label="One more">+</button></span>' +
-            '<strong>' + money(sub) + '</strong></div>' +
+            '<strong>' + (hasPrice(p) ? money(sub) : "On request") + '</strong></div>' +
             '<button type="button" class="link-btn" data-remove="' + i + '">Remove</button></div></div>';
     }).join("");
-    $("cartTotal").textContent = money(total);
-    const listText = lines.map((l, i) => (i + 1) + ". " + l.p.title + " [" + l.c.color + "] x" + l.c.qty + " = " + money(l.p.price * l.c.qty)).join("\n");
-    $("cartSend").href = waLink("Namaste! I'd like to order these from " + STORE.name + ":\n\n" + listText + "\n\nEstimated total: " + money(total) + "\n\nPlease confirm availability and delivery dates.");
+    $("cartTotal").textContent = money(total) + (unpriced ? " +" : "");
+    $("cartNote").textContent = unpriced
+        ? (unpriced === 1 ? "1 item is" : unpriced + " items are") + " priced on WhatsApp. We confirm everything before you pay."
+        : "We confirm availability, colours and delivery before you pay.";
+    const listText = lines.map((l, i) => (i + 1) + ". " + (isRental(l.p) ? "[RENT] " : "") + l.p.title + " [" + l.c.color + "] x" + l.c.qty + " = " +
+        (hasPrice(l.p) ? money(l.p.price * l.c.qty) : "price please")).join("\n");
+    $("cartSend").href = waLink("Namaste! I'd like to order these from " + STORE.name + ":\n\n" + listText + "\n\nEstimated total: " + money(total) +
+        (unpriced ? " + items to be priced" : "") + "\n\nPlease confirm availability and delivery dates.");
     foot.hidden = false;
 }
 
@@ -629,8 +689,13 @@ function filtered() {
         const hay = [p.title, p.description, p.categoryName, (p.occasion || []).join(" "), p.images.map((i) => i.color).join(" ")].join(" ").toLowerCase();
         return hay.includes(q);
     });
-    if (state.sort === "price-low") list.sort((a, b) => a.price - b.price);
-    if (state.sort === "price-high") list.sort((a, b) => b.price - a.price);
+    // items without a price always go last
+    const byPrice = (dir) => (a, b) => {
+        if (!hasPrice(a) || !hasPrice(b)) return (hasPrice(a) ? 0 : 1) - (hasPrice(b) ? 0 : 1);
+        return dir * (a.price - b.price);
+    };
+    if (state.sort === "price-low") list.sort(byPrice(1));
+    if (state.sort === "price-high") list.sort(byPrice(-1));
     if (state.sort === "name") list.sort((a, b) => a.title.localeCompare(b.title));
     return list;
 }
@@ -655,13 +720,15 @@ function cardHTML(p) {
     return '<article class="card" data-card="' + esc(p.id) + '">' +
         '<button type="button" class="card-media" data-open="' + esc(p.id) + '" aria-label="View ' + esc(p.title) + '">' +
         '<img src="' + esc(img.url) + '" alt="' + esc(p.title) + '" loading="lazy">' +
-        (p.badge ? '<span class="card-tag">' + esc(p.badge) + '</span>' : "") + '</button>' +
+        (p.badge ? '<span class="card-tag' + (isRental(p) ? " rent" : "") + '">' + esc(p.badge) + '</span>' : "") +
+        (p.video ? '<span class="card-video" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video</span>' : "") +
+        '</button>' +
         '<div class="card-cat">' + esc(p.categoryName) + '</div>' +
         '<h3><button type="button" data-open="' + esc(p.id) + '">' + esc(p.title) + '</button></h3>' +
         sw +
-        '<div class="price"><strong>' + money(p.price) + '</strong><span>' + esc(p.priceNote) + '</span></div>' +
+        priceHTML(p) +
         '<div class="card-actions">' +
-        '<a class="btn btn-line-green btn-sm" target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">Order on WhatsApp</a>' +
+        '<a class="btn btn-line-green btn-sm" target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">' + (isRental(p) ? "Ask to rent" : "Order on WhatsApp") + '</a>' +
         '<button type="button" class="btn btn-line btn-sm" data-add="' + esc(p.id) + '" aria-label="Add ' + esc(p.title) + ' to your list">+ List</button>' +
         '</div></article>';
 }
@@ -672,6 +739,28 @@ function renderProducts() {
     $("empty").hidden = list.length > 0;
     $("resultCount").textContent = list.length + (list.length === 1 ? " piece" : " pieces");
 }
+
+function renderRentals() {
+    const list = PRODUCTS.filter(isRental);
+    $("rent").hidden = list.length === 0;
+    $("rentGrid").innerHTML = list.map(cardHTML).join("");
+}
+
+function renderReels() {
+    const list = PRODUCTS.filter((p) => p.video);
+    $("videos").hidden = list.length === 0;
+    $("reels").innerHTML = list.map((p) =>
+        '<figure class="reel">' +
+        '<video src="' + esc(p.video) + '" poster="' + esc(p.videoPoster || "") + '" controls playsinline preload="none" aria-label="Video of ' + esc(p.title) + '"></video>' +
+        '<figcaption><button type="button" data-open="' + esc(p.id) + '">' + esc(p.title) + '</button>' +
+        '<a target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">Order on WhatsApp</a></figcaption>' +
+        '</figure>').join("");
+}
+
+// play one video at a time
+document.addEventListener("play", (e) => {
+    document.querySelectorAll("video").forEach((v) => { if (v !== e.target) v.pause(); });
+}, true);
 
 function setCategory(cat) {
     state.cat = cat;
@@ -693,17 +782,21 @@ function openProduct(id) {
     $("modalCard").innerHTML =
         '<button type="button" class="icon-btn modal-close" data-close aria-label="Close">' +
         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>' +
-        '<div class="modal-gallery"><img src="' + esc(img.url) + '" alt="' + esc(p.title) + '">' + thumbs + '</div>' +
+        '<div class="modal-gallery"><img src="' + esc(img.url) + '" alt="' + esc(p.title) + '">' + thumbs +
+        (p.video ? '<video class="modal-video" src="' + esc(p.video) + '" poster="' + esc(p.videoPoster || "") + '" controls playsinline preload="none" aria-label="Video of ' + esc(p.title) + '"></video>' : "") +
+        '</div>' +
         '<div class="modal-info">' +
         '<div class="card-cat">' + esc(p.categoryName) + '</div>' +
         '<h2 id="modalTitle">' + esc(p.title) + '</h2>' +
-        '<div class="price"><strong>' + money(p.price) + '</strong><span>' + esc(p.priceNote) + '</span></div>' +
+        priceHTML(p) +
         (p.images.length > 1 ? '<p><strong>Colour:</strong> ' + esc(img.color) + '</p>' : "") +
         (p.description && p.description !== p.title ? '<p>' + esc(p.description) + '</p>' : "") +
         ((p.occasion || []).length ? '<div class="pill-row">' + p.occasion.map((o) => '<span class="pill">' + esc(o) + '</span>').join("") + '</div>' : "") +
-        '<ul class="ticks"><li>Handmade</li><li>Can be made in your colours</li><li>Safely bubble-packed</li><li>Bulk prices for 10+ pieces</li></ul>' +
+        (isRental(p)
+            ? '<ul class="ticks"><li>Available on rent for your ceremony</li><li>Ask for the rent, deposit and free dates</li><li>Pick-up and return timing agreed on WhatsApp</li></ul>'
+            : '<ul class="ticks"><li>Handmade</li><li>Can be made in your colours</li><li>Safely bubble-packed</li><li>Bulk prices for 10+ pieces</li></ul>') +
         '<div class="modal-actions">' +
-        '<a class="btn btn-green" target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">Order on WhatsApp</a>' +
+        '<a class="btn btn-green" target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">' + (isRental(p) ? "Ask to rent on WhatsApp" : "Order on WhatsApp") + '</a>' +
         '<button type="button" class="btn btn-line" data-add="' + esc(p.id) + '" data-close-after>Add to my list</button>' +
         '</div></div>';
     if (!$("modal").classList.contains("open")) lastFocus = document.activeElement;
@@ -726,6 +819,7 @@ function openDrawer() {
 }
 
 function closeAll() {
+    $("modal").querySelectorAll("video").forEach((v) => v.pause());
     ["modal", "drawer"].forEach((id) => { $(id).classList.remove("open"); $(id).setAttribute("aria-hidden", "true"); });
     $("overlay").classList.remove("open");
     document.body.classList.remove("locked");
@@ -736,8 +830,7 @@ function pickColour(id, i) {
     const p = PRODUCTS.find((x) => x.id === id);
     if (!p || !p.images[i]) return;
     p.sel = i;
-    const card = document.querySelector('[data-card="' + CSS.escape(id) + '"]');
-    if (card) card.outerHTML = cardHTML(p);
+    document.querySelectorAll('[data-card="' + CSS.escape(id) + '"]').forEach((card) => { card.outerHTML = cardHTML(p); });
 }
 
 /* ---------- Toast ---------- */
@@ -822,6 +915,8 @@ async function start() {
     }
     renderChips();
     renderProducts();
+    renderRentals();
+    renderReels();
     renderCart();
 }
 start();

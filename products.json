@@ -1,5 +1,338 @@
 [
   {
+    "id": "rent_gold_pearl_set",
+    "title": "Gold Pearl-Work Wedding Set: Big Pot, Jalleda & Kalash",
+    "category": "rental",
+    "categoryName": "For rent",
+    "price": null,
+    "priceNote": "on rent",
+    "badge": "For rent",
+    "description": "A three-piece gold set finished with pearl and bead work: a large pot, a perforated jalleda that sits on top, and a small kalash. Available on rent for your ceremony.",
+    "occasion": [
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "Full set (3 pieces)",
+        "url": "assets/products/rent_gold_set.jpg",
+        "thumb": "#D4AF37"
+      },
+      {
+        "color": "Big pot",
+        "url": "assets/products/rent_gold_pot.jpg",
+        "thumb": "#D4AF37"
+      },
+      {
+        "color": "Pot with jalleda",
+        "url": "assets/products/rent_gold_pot_jalleda.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "rental": true
+  },
+  {
+    "id": "pot_gold_namam",
+    "title": "Gold Pot with Namam Stone-Work",
+    "category": "pots",
+    "categoryName": "Decorated Pots & Coconut Crafts",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Gold-painted pot with a stone-studded namam design and silver bead borders.",
+    "occasion": [
+      "wedding",
+      "pooja"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/pot_gold_namam.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "video": "assets/videos/pot_gold_namam.mp4",
+    "videoPoster": "assets/videos/pot_gold_namam.jpg"
+  },
+  {
+    "id": "pot_gold_circles",
+    "title": "Gold Pot with Red & Green Bead Circles",
+    "category": "pots",
+    "categoryName": "Decorated Pots & Coconut Crafts",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Gold pot with a red rim, finished with red and green bead circles and green stones.",
+    "occasion": [
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/pot_gold_circles_1.jpg",
+        "thumb": "#D4AF37"
+      },
+      {
+        "color": "Other side",
+        "url": "assets/products/pot_gold_circles_2.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "video": "assets/videos/pot_gold_circles.mp4",
+    "videoPoster": "assets/videos/pot_gold_circles.jpg"
+  },
+  {
+    "id": "pot_pink_vine",
+    "title": "Pink Pot with Gold Vine Stone-Work",
+    "category": "pots",
+    "categoryName": "Decorated Pots & Coconut Crafts",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Bright pink pot with a gold vine pattern, stone flowers and silver bead borders.",
+    "occasion": [
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/pot_pink_vine_2.jpg",
+        "thumb": "#D6336C"
+      }
+    ],
+    "inStock": true,
+    "video": "assets/videos/pot_pink_vine.mp4",
+    "videoPoster": "assets/videos/pot_pink_vine.jpg"
+  },
+  {
+    "id": "pot_yellow_mirror",
+    "title": "Yellow & Green Mirror-Work Pot",
+    "category": "pots",
+    "categoryName": "Decorated Pots & Coconut Crafts",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Yellow and red pot with green mirror-work panels, pearls and red stones.",
+    "occasion": [
+      "haldi",
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/pot_yellow_mirror_1.jpg",
+        "thumb": "#F2C200"
+      },
+      {
+        "color": "Other side",
+        "url": "assets/products/pot_yellow_mirror_2.jpg",
+        "thumb": "#F2C200"
+      }
+    ],
+    "inStock": true,
+    "video": "assets/videos/pot_yellow_mirror.mp4",
+    "videoPoster": "assets/videos/pot_yellow_mirror.jpg"
+  },
+  {
+    "id": "pot_pearl_leaf",
+    "title": "Red & Gold Pearl Pot with Green Stones",
+    "category": "pots",
+    "categoryName": "Decorated Pots & Coconut Crafts",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Red and gold pot with a pearl-lined neck, green leaf stones and bead scroll work.",
+    "occasion": [
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/pot_pearl_leaf_1.jpg",
+        "thumb": "#B3261E"
+      }
+    ],
+    "inStock": true,
+    "video": "assets/videos/pot_pearl_leaf.mp4",
+    "videoPoster": "assets/videos/pot_pearl_leaf.jpg"
+  },
+  {
+    "id": "coconut_designs_new",
+    "title": "Decorated Coconut Pairs (Kobbari Kudakalu): New Designs",
+    "category": "pots",
+    "categoryName": "Decorated Pots & Coconut Crafts",
+    "price": null,
+    "priceNote": "per pair",
+    "badge": "New arrival",
+    "description": "Decorated coconut pairs in four new designs. Pick a design to see it.",
+    "occasion": [
+      "wedding",
+      "haldi"
+    ],
+    "images": [
+      {
+        "color": "Red flower on gold",
+        "url": "assets/products/coconut_red_flower.jpg",
+        "thumb": "#C0392B"
+      },
+      {
+        "color": "Rings with pearls",
+        "url": "assets/products/coconut_rings.jpg",
+        "thumb": "#1E7B3A"
+      },
+      {
+        "color": "Pink with stones",
+        "url": "assets/products/coconut_pink.jpg",
+        "thumb": "#E0457B"
+      },
+      {
+        "color": "Green with gold kolam",
+        "url": "assets/products/coconut_green_kolam.jpg",
+        "thumb": "#2E8B3A"
+      }
+    ],
+    "inStock": true
+  },
+  {
+    "id": "plate_kanyadanam",
+    "title": "Hand-Painted Kanyadanam Plate",
+    "category": "thalis",
+    "categoryName": "Aarti Thalis & Platters",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Decorated plate hand-painted with the bride's and groom's hands, finished with stone borders.",
+    "occasion": [
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/plate_kanyadanam.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true
+  },
+  {
+    "id": "plate_rangoli",
+    "title": "Rangoli Design Decorated Plate",
+    "category": "thalis",
+    "categoryName": "Aarti Thalis & Platters",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Yellow decorated plate with a rangoli centre and green and gold stone borders.",
+    "occasion": [
+      "wedding",
+      "pooja"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/plate_rangoli.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true
+  },
+  {
+    "id": "lotus_baskets",
+    "title": "Lotus Petal Baskets",
+    "category": "boxes",
+    "categoryName": "Trousseau & Gift Boxes",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Lotus-shaped baskets with petal edges and brocade finish, in three colour combinations.",
+    "occasion": [
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "Yellow & green",
+        "url": "assets/products/lotus_yellow_green.jpg",
+        "thumb": "#E5B80B"
+      },
+      {
+        "color": "Orange & green",
+        "url": "assets/products/lotus_orange_green.jpg",
+        "thumb": "#E07B39"
+      },
+      {
+        "color": "Red & yellow",
+        "url": "assets/products/lotus_red_yellow.jpg",
+        "thumb": "#C0392B"
+      }
+    ],
+    "inStock": true
+  },
+  {
+    "id": "petal_trays",
+    "title": "Petal-Edge Gift Trays (Yellow & Pink)",
+    "category": "boxes",
+    "categoryName": "Trousseau & Gift Boxes",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Petal-edged gift trays in yellow and pink.",
+    "occasion": [
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/petal_trays.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true
+  },
+  {
+    "id": "telugu_cloths",
+    "title": "Printed Telugu Wedding Cloths",
+    "category": "accessories",
+    "categoryName": "Bridal Accessories",
+    "price": null,
+    "priceNote": "",
+    "badge": "New arrival",
+    "description": "Printed wedding cloths with Telugu lettering and traditional motifs.",
+    "occasion": [
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/telugu_cloths.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true
+  },
+  {
+    "id": "bead_packets",
+    "title": "Decorative Bead Packets",
+    "category": "accessories",
+    "categoryName": "Bridal Accessories",
+    "price": null,
+    "priceNote": "6 colours",
+    "badge": "New arrival",
+    "description": "Decorative bead packets for craft work, in six colours.",
+    "occasion": [
+      "wedding"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/bead_packets.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true
+  },
+  {
     "id": "pot_mw38vvac",
     "title": "pot",
     "category": "pots",
