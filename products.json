@@ -1,19 +1,88 @@
 [
   {
-    "id": "rent_gold_pearl_set",
-    "title": "Gold Pearl-Work Wedding Set: Big Pot, Jalleda & Kalash",
+    "id": "rent_rolu_rokali",
+    "title": "Painted Wooden Rolu with Rokali Sticks",
     "category": "rental",
     "categoryName": "For rent",
     "price": null,
-    "priceNote": "on rent",
+    "priceNote": "rolu + 2 sticks",
     "badge": "For rent",
-    "description": "A three-piece gold set finished with pearl and bead work: a large pot, a perforated jalleda that sits on top, and a small kalash. Available on rent for your ceremony.",
+    "description": "Brown wooden rolu painted with white kolam designs, with two long rokali sticks. Available on rent for the pasupu (turmeric) ritual.",
+    "occasion": [
+      "wedding",
+      "haldi"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/rent_rolu.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "rental": true
+  },
+  {
+    "id": "rent_tirugali",
+    "title": "Yellow Painted Tirugali (Hand Grinder)",
+    "category": "rental",
+    "categoryName": "For rent",
+    "price": null,
+    "priceNote": "",
+    "badge": "For rent",
+    "description": "Bright yellow painted tirugali with a handle, for the wedding ritual. Available on rent.",
+    "occasion": [
+      "wedding",
+      "haldi"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/rent_tirugali.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "rental": true
+  },
+  {
+    "id": "rent_yellow_bowl",
+    "title": "Hand-Painted Yellow Ritual Bowl",
+    "category": "rental",
+    "categoryName": "For rent",
+    "price": null,
+    "priceNote": "",
+    "badge": "For rent",
+    "description": "Large yellow bowl hand-painted with red flowers and green vines. Available on rent.",
+    "occasion": [
+      "wedding",
+      "haldi"
+    ],
+    "images": [
+      {
+        "color": "As shown",
+        "url": "assets/products/rent_bowl.jpg",
+        "thumb": "#D4AF37"
+      }
+    ],
+    "inStock": true,
+    "rental": true
+  },
+  {
+    "id": "rent_gold_pearl_set",
+    "title": "Gold Pearl-Work Wedding Set: Big Pot, Jalleda & Kalash",
+    "category": "pots",
+    "categoryName": "Decorated Pots & Coconut Crafts",
+    "price": null,
+    "priceNote": "3-piece set",
+    "badge": "New arrival",
+    "description": "A three-piece gold set finished with pearl and bead work: a large pot, a perforated jalleda that sits on top, and a small kalash.",
     "occasion": [
       "wedding"
     ],
     "images": [
       {
-        "color": "Full set (3 pieces)",
+        "color": "Full set",
         "url": "assets/products/rent_gold_set.jpg",
         "thumb": "#D4AF37"
       },
@@ -28,8 +97,7 @@
         "thumb": "#D4AF37"
       }
     ],
-    "inStock": true,
-    "rental": true
+    "inStock": true
   },
   {
     "id": "pot_gold_namam",
