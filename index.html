@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://kalyanavaibhogam.netlify.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Serif+Telugu:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Serif+Telugu:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root {
     --bg: #FFFBF2;
@@ -31,8 +31,8 @@
     --gold-on-green: #F5C04A;
     --vermilion: #B5470F;
     --wa: #25D366;
-    --serif: 'Fraunces', Georgia, serif;
-    --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --serif: 'Fraunces', 'Noto Serif Telugu', Georgia, serif;
+    --sans: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --telugu: 'Noto Serif Telugu', serif;
     --wrap: 1240px;
 }
@@ -247,6 +247,34 @@ h1, h2, h3 { margin: 0; }
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--bg); padding: 12px 20px; border-radius: 999px; font-size: 14px; z-index: 90; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* Language switch */
+.lang-btn { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--field); background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.lang-btn:hover { border-color: var(--ink); }
+.topbar { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.topbar .lang-btn { display: none; min-height: 30px; padding: 0 12px; font-size: 13px; color: #FFF6DE; border-color: rgba(255, 246, 222, .5); }
+html[lang="te"] .card-cat, html[lang="te"] .brand-sub, html[lang="te"] .footer h4 { letter-spacing: 0; }
+html[lang="te"] .hero h1 { line-height: 1.3; letter-spacing: 0; }
+html[lang="te"] .section-head h2, html[lang="te"] .how h2, html[lang="te"] .custom-body h2, html[lang="te"] .modal-info h2 { line-height: 1.35; }
+
+/* 3D effects */
+.btn-gold { box-shadow: 0 4px 0 var(--turmeric-dark), 0 12px 20px -10px rgba(201, 138, 12, .7); }
+.btn-gold:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--turmeric-dark), 0 4px 10px -6px rgba(201, 138, 12, .7); }
+.btn-green { box-shadow: 0 4px 0 var(--green-dark), 0 12px 20px -10px rgba(22, 56, 40, .6); }
+.btn-green:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--green-dark); }
+.hero-telugu { text-shadow: 1px 1px 0 #F6D79A, 2px 2px 0 #EDC277, 3px 4px 8px rgba(181, 71, 15, .18); }
+.step-n { text-shadow: 1px 1px 0 #D9A22E, 2px 2px 0 #C38D1F, 3px 3px 0 #A97612, 4px 4px 0 #8C600A, 6px 10px 14px rgba(0, 0, 0, .35); }
+.hero-photos { transform-style: preserve-3d; transform: perspective(1400px) rotateX(var(--hx, 0deg)) rotateY(var(--hy, 0deg)); transition: transform .5s ease-out; }
+.hero-photos img { box-shadow: 0 30px 45px -28px rgba(90, 60, 20, .55); }
+.hero-photos img:nth-child(2) { animation: float3d 6s ease-in-out infinite; }
+.hero-photos img:nth-child(3) { animation: float3d 7s ease-in-out -2.5s infinite; }
+@keyframes float3d { 0%, 100% { transform: translateZ(40px) translateY(0); } 50% { transform: translateZ(60px) translateY(-10px); } }
+.card-media { box-shadow: 0 2px 6px -2px rgba(42, 29, 20, .12); transition: transform .45s ease, box-shadow .45s ease; }
+.card-media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .38), rgba(255, 255, 255, 0) 55%); }
+.card-media.tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1.02); box-shadow: 0 26px 40px -20px rgba(42, 29, 20, .5); transition: transform .1s linear, box-shadow .3s ease; }
+.card-media.tilt::after { opacity: 1; }
+.reveal { opacity: 0; transform: perspective(900px) rotateX(16deg) translateY(30px); transform-origin: 50% 100%; transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
 /* Responsive */
 @media (max-width: 960px) {
     .promises .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -267,6 +295,8 @@ h1, h2, h3 { margin: 0; }
 }
 @media (max-width: 560px) {
     .wrap { padding: 0 18px; }
+    .header .lang-btn { display: none; }
+    .topbar .lang-btn { display: inline-flex; align-items: center; }
     .brand-name { font-size: 22px; }
     .brand-sub { font-size: 10px; letter-spacing: 1.2px; white-space: nowrap; }
     .hero .wrap { padding-top: 16px; padding-bottom: 48px; gap: 32px; }
@@ -289,36 +319,39 @@ h1, h2, h3 { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+    .hero-photos { transform: none; }
 }
 </style>
 </head>
 <body>
 
-<div class="topbar">Handmade to order · Delivered across India · Order on WhatsApp</div>
+<div class="topbar"><span data-i18n="topbar">Handmade to order · Delivered across India · Order on WhatsApp</span><button type="button" class="lang-btn" data-lang-toggle>తెలుగు</button></div>
 
 <header class="header" id="header">
     <div class="wrap">
         <a href="#top" class="brand" aria-label="Dhana Laxmi home">
             <span class="brand-name">Dhana Laxmi</span>
-            <span class="brand-sub">Bridal &amp; Festive Crafts</span>
+            <span class="brand-sub" data-i18n="brandSub">Bridal &amp; Festive Crafts</span>
         </a>
         <nav class="nav" id="nav" aria-label="Main">
-            <a href="#shop">Shop</a>
-            <a href="#rent">Rent</a>
-            <a href="#videos">Videos</a>
-            <a href="#custom">Custom orders</a>
-            <a href="#how">How to order</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Contact</a>
+            <a href="#shop" data-i18n="navShop">Shop</a>
+            <a href="#rent" data-i18n="navRent">Rent</a>
+            <a href="#videos" data-i18n="navVideos">Videos</a>
+            <a href="#custom" data-i18n="navCustom">Custom orders</a>
+            <a href="#how" data-i18n="navHow">How to order</a>
+            <a href="#faq" data-i18n="navFaq">FAQ</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
         </nav>
         <div class="header-actions">
+            <button type="button" class="lang-btn" data-lang-toggle>తెలుగు</button>
             <button type="button" class="icon-btn" id="cartBtn" aria-label="Open your order list">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
                 <span class="count-badge" id="cartCount">0</span>
             </button>
             <a class="btn btn-green btn-sm" data-wa="general" href="https://wa.me/917989821990" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.3-1.96 1.34-.5.04-.98.23-3.3-.69-2.8-1.1-4.56-3.97-4.7-4.15-.13-.18-1.12-1.49-1.12-2.85s.71-2.02.97-2.3c.25-.27.55-.34.73-.34l.53.01c.17.01.4-.06.62.48.24.56.8 1.94.87 2.08.07.14.12.3.02.48-.09.18-.14.3-.27.46l-.41.48c-.14.13-.28.28-.12.56.16.27.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.27.14.43.12.6-.07.16-.19.68-.8.87-1.07.18-.27.36-.23.61-.14.25.09 1.6.75 1.87.89.27.14.46.2.52.32.07.11.07.66-.17 1.33z"/></svg>
-                <span class="header-wa-label">WhatsApp us</span>
+                <span class="header-wa-label" data-i18n="waUs">WhatsApp us</span>
             </a>
             <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
@@ -332,11 +365,11 @@ h1, h2, h3 { margin: 0; }
     <div class="wrap">
         <div class="hero-copy">
             <div class="hero-telugu" lang="te">కళ్యాణ వైభోగం</div>
-            <h1>Handmade for every wedding ritual</h1>
-            <p>Decorated kalash pots, haldi floral jewellery, pearl aarti thalis, wedding chowkis and trousseau boxes, made by hand and matched to your colours.</p>
+            <h1 data-i18n="heroH1">Handmade for every wedding ritual</h1>
+            <p data-i18n="heroP">Decorated kalash pots, haldi floral jewellery, pearl aarti thalis, wedding chowkis and trousseau boxes, made by hand and matched to your colours.</p>
             <div class="hero-ctas">
-                <a href="#shop" class="btn btn-gold">Shop the collection</a>
-                <a href="#custom" class="btn btn-line">Plan a custom order</a>
+                <a href="#shop" class="btn btn-gold" data-i18n="heroShop">Shop the collection</a>
+                <a href="#custom" class="btn btn-line" data-i18n="heroCustom">Plan a custom order</a>
             </div>
         </div>
         <div class="hero-photos">
@@ -349,10 +382,10 @@ h1, h2, h3 { margin: 0; }
 
 <section class="promises" aria-label="Why order from us">
     <div class="wrap">
-        <div class="promise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg><div><strong>100% handmade</strong>Crafted piece by piece</div></div>
-        <div class="promise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 22 10.7C22 5.9 17.5 2 12 2z"/></svg><div><strong>Your colours</strong>Matched to saree or theme</div></div>
-        <div class="promise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 9h4l3 3v5h-7z"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="18" cy="18.5" r="1.8"/></svg><div><strong>Ships in 24–48 h</strong>Ready pieces, across India</div></div>
-        <div class="promise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><div><strong>Order on WhatsApp</strong>Photos and quotes in chat</div></div>
+        <div class="promise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/></svg><div data-i18n="pr1"><strong>100% handmade</strong>Crafted piece by piece</div></div>
+        <div class="promise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 22 10.7C22 5.9 17.5 2 12 2z"/></svg><div data-i18n="pr2"><strong>Your colours</strong>Matched to saree or theme</div></div>
+        <div class="promise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 9h4l3 3v5h-7z"/><circle cx="6" cy="18.5" r="1.8"/><circle cx="18" cy="18.5" r="1.8"/></svg><div data-i18n="pr3"><strong>Ships in 24–48 h</strong>Ready pieces, across India</div></div>
+        <div class="promise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg><div data-i18n="pr4"><strong>Order on WhatsApp</strong>Photos and quotes in chat</div></div>
     </div>
 </section>
 
@@ -360,8 +393,8 @@ h1, h2, h3 { margin: 0; }
     <div class="wrap">
         <div class="section-head">
             <div>
-                <h2>Shop by ritual</h2>
-                <p>Every piece is handmade. Tap a photo for colours and details.</p>
+                <h2 data-i18n="shopH">Shop by ritual</h2>
+                <p data-i18n="shopP">Every piece is handmade. Tap a photo for colours and details.</p>
             </div>
         </div>
         <div class="chips" id="chips" role="group" aria-label="Filter by collection"></div>
@@ -369,15 +402,15 @@ h1, h2, h3 { margin: 0; }
             <label class="search">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A4C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
                 <span class="sr-only">Search products</span>
-                <input type="search" id="search" placeholder="Search kalash, thali, haldi, gajra…" autocomplete="off">
+                <input type="search" id="search" placeholder="Search kalash, thali, haldi, gajra…" data-i18n-ph="searchPh" autocomplete="off">
             </label>
             <label>
                 <span class="sr-only">Sort products</span>
                 <select class="sort" id="sort">
-                    <option value="featured">Featured</option>
-                    <option value="price-low">Price: low to high</option>
-                    <option value="price-high">Price: high to low</option>
-                    <option value="name">Name: A to Z</option>
+                    <option value="featured" data-i18n="sortF">Featured</option>
+                    <option value="price-low" data-i18n="sortL">Price: low to high</option>
+                    <option value="price-high" data-i18n="sortH">Price: high to low</option>
+                    <option value="name" data-i18n="sortN">Name: A to Z</option>
                 </select>
             </label>
             <span class="result-count" id="resultCount" aria-live="polite"></span>
@@ -386,8 +419,8 @@ h1, h2, h3 { margin: 0; }
             <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
         </div>
         <div class="empty" id="empty" hidden>
-            <h3>Nothing matches that search</h3>
-            <p>Try “haldi”, “kalash”, “thali” or “gajra”, or <button type="button" class="link-btn" id="resetFilters">show everything</button>.</p>
+            <h3 data-i18n="emptyH">Nothing matches that search</h3>
+            <p data-i18n="emptyP">Try “haldi”, “kalash”, “thali” or “gajra”, or <button type="button" class="link-btn" id="resetFilters">show everything</button>.</p>
         </div>
     </div>
 </section>
@@ -396,8 +429,8 @@ h1, h2, h3 { margin: 0; }
     <div class="wrap">
         <div class="section-head">
             <div>
-                <h2>On rent for your ceremony</h2>
-                <p>Big pieces you need for a day, not forever. Ask on WhatsApp for the rent, deposit and free dates.</p>
+                <h2 data-i18n="rentH">On rent for your ceremony</h2>
+                <p data-i18n="rentP">Big pieces you need for a day, not forever. Ask on WhatsApp for the rent, deposit and free dates.</p>
             </div>
         </div>
         <div class="grid" id="rentGrid"></div>
@@ -408,8 +441,8 @@ h1, h2, h3 { margin: 0; }
     <div class="wrap">
         <div class="section-head">
             <div>
-                <h2>See them up close</h2>
-                <p>Short videos of our pots, straight from the workshop. Tap to play.</p>
+                <h2 data-i18n="vidH">See them up close</h2>
+                <p data-i18n="vidP">Short videos of our pots, straight from the workshop. Tap to play.</p>
             </div>
         </div>
         <div class="reels" id="reels"></div>
@@ -418,39 +451,39 @@ h1, h2, h3 { margin: 0; }
 
 <section class="how" id="how">
     <div class="wrap">
-        <h2>Ordering is a WhatsApp message away</h2>
+        <h2 data-i18n="howH">Ordering is a WhatsApp message away</h2>
         <div class="steps">
-            <div class="step"><div class="step-n">1</div><h3>Pick your pieces</h3><p>Tap “Order on WhatsApp” on any piece, or add several to your list and send them together. You can also send a photo of what you have in mind.</p></div>
-            <div class="step"><div class="step-n">2</div><h3>Match your colours</h3><p>Tell us your saree or theme colours and the event date. We confirm the price, colours and timing with you.</p></div>
-            <div class="step"><div class="step-n">3</div><h3>Delivered to your door</h3><p>Ready pieces ship in 24–48 hours. Custom orders take 3–7 days, bubble-packed and sent by courier across India.</p></div>
+            <div class="step"><div class="step-n">1</div><h3 data-i18n="s1h">Pick your pieces</h3><p data-i18n="s1p">Tap “Order on WhatsApp” on any piece, or add several to your list and send them together. You can also send a photo of what you have in mind.</p></div>
+            <div class="step"><div class="step-n">2</div><h3 data-i18n="s2h">Match your colours</h3><p data-i18n="s2p">Tell us your saree or theme colours and the event date. We confirm the price, colours and timing with you.</p></div>
+            <div class="step"><div class="step-n">3</div><h3 data-i18n="s3h">Delivered to your door</h3><p data-i18n="s3p">Ready pieces ship in 24–48 hours. Custom orders take 3–7 days, bubble-packed and sent by courier across India.</p></div>
         </div>
     </div>
 </section>
 
 <section class="section custom" id="custom">
     <div class="wrap">
-        <img class="custom-photo" src="assets/products/item_11.jpeg" alt="Heart-shaped saree and trousseau platter" loading="lazy">
+        <img class="custom-photo" src="assets/products/clean_heart_saree_platter_0.jpg" alt="Heart-shaped saree and trousseau platter" loading="lazy">
         <div class="custom-body">
-            <h2>Made to match your wedding</h2>
-            <p>Floral jewellery, pots, varmalas and trousseau boxes can all be made in your outfit colours. Bulk pricing for return gifts over 10 pieces.</p>
+            <h2 data-i18n="custH">Made to match your wedding</h2>
+            <p data-i18n="custP">Floral jewellery, pots, varmalas and trousseau boxes can all be made in your outfit colours. Bulk pricing for return gifts over 10 pieces.</p>
             <form class="form" id="customForm">
-                <label class="field">Your name<input type="text" id="cName" autocomplete="name" placeholder="Your name"></label>
-                <label class="field">Ceremony
+                <label class="field"><span data-i18n="fName">Your name</span><input type="text" id="cName" autocomplete="name" placeholder="Your name" data-i18n-ph="fName"></label>
+                <label class="field"><span data-i18n="fCer">Ceremony</span>
                     <select id="cOccasion">
-                        <option>Haldi</option>
-                        <option>Mehendi</option>
-                        <option>Wedding / Pelli</option>
-                        <option>Sangeet &amp; Reception</option>
-                        <option>Engagement</option>
-                        <option>Pooja / Housewarming</option>
+                        <option value="Haldi" data-i18n="o1">Haldi</option>
+                        <option value="Mehendi" data-i18n="o2">Mehendi</option>
+                        <option value="Wedding / Pelli" data-i18n="o3">Wedding / Pelli</option>
+                        <option value="Sangeet &amp; Reception" data-i18n="o4">Sangeet &amp; Reception</option>
+                        <option value="Engagement" data-i18n="o5">Engagement</option>
+                        <option value="Pooja / Housewarming" data-i18n="o6">Pooja / Housewarming</option>
                     </select>
                 </label>
-                <label class="field">Event date<input type="date" id="cDate"></label>
-                <label class="field">Colours<input type="text" id="cColors" placeholder="e.g. yellow and pink"></label>
-                <label class="field full">What you need<textarea id="cNotes" placeholder="e.g. 1 bridal floral set + 10 gajras for bridesmaids"></textarea></label>
+                <label class="field"><span data-i18n="fDate">Event date</span><input type="date" id="cDate"></label>
+                <label class="field"><span data-i18n="fCol">Colours</span><input type="text" id="cColors" placeholder="e.g. yellow and pink" data-i18n-ph="fColPh"></label>
+                <label class="field full"><span data-i18n="fNeed">What you need</span><textarea id="cNotes" placeholder="e.g. 1 bridal floral set + 10 gajras for bridesmaids" data-i18n-ph="fNeedPh"></textarea></label>
                 <button type="submit" class="btn btn-green">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
-                    Send my request on WhatsApp
+                    <span data-i18n="fSend">Send my request on WhatsApp</span>
                 </button>
             </form>
         </div>
@@ -459,23 +492,23 @@ h1, h2, h3 { margin: 0; }
 
 <section class="section section-soft" id="faq">
     <div class="wrap">
-        <div class="section-head"><h2>Questions</h2></div>
+        <div class="section-head"><h2 data-i18n="faqH">Questions</h2></div>
         <div class="faq">
             <details>
-                <summary>How do I place an order?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-                <p>Tap “Order on WhatsApp” on any piece, or add pieces to your list and tap “Send list on WhatsApp”. We confirm availability and colours, then share payment details.</p>
+                <summary><span data-i18n="q1">How do I place an order?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+                <p data-i18n="a1">Tap “Order on WhatsApp” on any piece, or add pieces to your list and tap “Send list on WhatsApp”. We confirm availability and colours, then share payment details.</p>
             </details>
             <details>
-                <summary>Can pieces be made to match my outfit?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-                <p>Yes. Floral jewellery, decorated coconut pots, varmalas and trousseau boxes can all be made in your saree, lehenga or wedding theme colours.</p>
+                <summary><span data-i18n="q2">Can pieces be made to match my outfit?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+                <p data-i18n="a2">Yes. Floral jewellery, decorated coconut pots, varmalas and trousseau boxes can all be made in your saree, lehenga or wedding theme colours.</p>
             </details>
             <details>
-                <summary>How long does delivery take?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-                <p>Ready pieces are dispatched within 24–48 hours. Custom orders usually take 3–7 days depending on quantity. We ship by express courier across India.</p>
+                <summary><span data-i18n="q3">How long does delivery take?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+                <p data-i18n="a3">Ready pieces are dispatched within 24–48 hours. Custom orders usually take 3–7 days depending on quantity. We ship by express courier across India.</p>
             </details>
             <details>
-                <summary>Do you give bulk prices for return gifts?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
-                <p>Yes, there are special prices for orders over 10 pieces, such as kumkum boxes, bridesmaid gajras and shagun baskets.</p>
+                <summary><span data-i18n="q4">Do you give bulk prices for return gifts?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></summary>
+                <p data-i18n="a4">Yes, there are special prices for orders over 10 pieces, such as kumkum boxes, bridesmaid gajras and shagun baskets.</p>
             </details>
         </div>
     </div>
@@ -487,25 +520,25 @@ h1, h2, h3 { margin: 0; }
         <div class="footer-grid">
             <div>
                 <div class="brand-name" style="color: var(--ink)">Dhana Laxmi</div>
-                <div class="brand-sub" style="margin-bottom: 14px">Bridal &amp; Festive Crafts</div>
-                <p style="margin: 0; max-width: 420px">Handmade wedding and pooja essentials: kalash pots, floral jewellery, aarti thalis, chowkis and trousseau boxes.</p>
+                <div class="brand-sub" style="margin-bottom: 14px" data-i18n="brandSub">Bridal &amp; Festive Crafts</div>
+                <p style="margin: 0; max-width: 420px" data-i18n="footP">Handmade wedding and pooja essentials: kalash pots, floral jewellery, aarti thalis, chowkis and trousseau boxes.</p>
             </div>
             <div>
-                <h4>Shop</h4>
+                <h4 data-i18n="navShop">Shop</h4>
                 <ul>
-                    <li><a href="#shop" data-jump="pots">Kalash &amp; pots</a></li>
-                    <li><a href="#shop" data-jump="floral">Floral jewellery</a></li>
-                    <li><a href="#shop" data-jump="thalis">Aarti thalis</a></li>
-                    <li><a href="#shop" data-jump="chowki">Wedding chowki</a></li>
-                    <li><a href="#shop" data-jump="boxes">Trousseau boxes</a></li>
+                    <li><a href="#shop" data-jump="pots" data-i18n="cat_pots">Kalash &amp; pots</a></li>
+                    <li><a href="#shop" data-jump="floral" data-i18n="cat_floral">Floral jewellery</a></li>
+                    <li><a href="#shop" data-jump="thalis" data-i18n="cat_thalis">Aarti thalis</a></li>
+                    <li><a href="#shop" data-jump="chowki" data-i18n="cat_chowki">Wedding chowki</a></li>
+                    <li><a href="#shop" data-jump="boxes" data-i18n="cat_boxes">Trousseau boxes</a></li>
                 </ul>
             </div>
             <div>
-                <h4>Contact</h4>
+                <h4 data-i18n="navContact">Contact</h4>
                 <ul>
-                    <li><a data-wa="general" href="https://wa.me/917989821990" target="_blank" rel="noopener">WhatsApp +91 79898 21990</a></li>
-                    <li><a href="tel:+917989821990">Call +91 79898 21990</a></li>
-                    <li>Instagram @dhanalaxmi_bridal_crafts</li>
+                    <li><a data-wa="general" href="https://wa.me/917989821990" target="_blank" rel="noopener"><span data-i18n="ftWa">WhatsApp</span> +91 79898 21990</a></li>
+                    <li><a href="tel:+917989821990"><span data-i18n="ftCall">Call</span> +91 79898 21990</a></li>
+                    <li><span data-i18n="ftIg">Instagram</span> @dhanalaxmi_bridal_crafts</li>
                 </ul>
             </div>
         </div>
@@ -521,17 +554,17 @@ h1, h2, h3 { margin: 0; }
 
 <aside class="drawer" id="drawer" aria-label="Your order list" aria-hidden="true">
     <div class="drawer-head">
-        <h2>Your order list</h2>
+        <h2 data-i18n="listH">Your order list</h2>
         <button type="button" class="icon-btn" data-close aria-label="Close order list">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
         </button>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-foot" id="drawerFoot" hidden>
-        <div class="total"><span>Estimated total</span><strong id="cartTotal">₹0</strong></div>
+        <div class="total"><span data-i18n="estTotal">Estimated total</span><strong id="cartTotal">₹0</strong></div>
         <a class="btn btn-green" id="cartSend" href="#" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
-            Send list on WhatsApp
+            <span data-i18n="sendList">Send list on WhatsApp</span>
         </a>
         <small id="cartNote">We confirm availability, colours and delivery before you pay.</small>
     </div>
@@ -562,6 +595,148 @@ const CATEGORIES = [
     { id: "boxes", label: "Trousseau boxes" },
     { id: "accessories", label: "Accessories" }
 ];
+
+/* ---------- Language: English / Telugu ----------
+   Page text: elements with data-i18n (text) or data-i18n-ph (placeholder); the English stays in the HTML.
+   Products: title_te / description_te in products.json; a product without them shows in English. */
+let LANG = (function () {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "te" || q === "en") return q;
+    try { return localStorage.getItem("dhanalaxmi_lang") === "te" ? "te" : "en"; } catch (e) { return "en"; }
+})();
+const L = (en, te) => (LANG === "te" ? te : en);
+
+const TE = {
+    topbar: "చేతితో తయారీ · భారతదేశమంతటా డెలివరీ · వాట్సాప్‌లో ఆర్డర్ చేయండి",
+    brandSub: "పెళ్లి & పండుగ అలంకరణలు",
+    navShop: "షాప్", navRent: "అద్దెకు", navVideos: "వీడియోలు", navCustom: "మీ డిజైన్ ఆర్డర్", navHow: "ఆర్డర్ ఎలా", navFaq: "ప్రశ్నలు", navContact: "సంప్రదించండి",
+    waUs: "వాట్సాప్ చేయండి",
+    heroH1: "ప్రతి పెళ్లి వేడుకకూ చేతితో తయారీ",
+    heroP: "అలంకరించిన కలశం కుండలు, పసుపు పూల ఆభరణాలు, ముత్యాల హారతి పళ్లేలు, పెళ్లి పీటలు, సారె పెట్టెలు: అన్నీ చేతితో, మీ రంగులకు సరిపోయేలా.",
+    heroShop: "కలెక్షన్ చూడండి", heroCustom: "మీ డిజైన్ ఆర్డర్ చేయండి",
+    pr1: "<strong>100% చేతి తయారీ</strong>ఒక్కొక్కటిగా తయారు చేస్తాం",
+    pr2: "<strong>మీ రంగుల్లో</strong>చీర లేదా థీమ్‌కు సరిపోయేలా",
+    pr3: "<strong>24–48 గంటల్లో పంపిస్తాం</strong>రెడీ వస్తువులు, దేశమంతటా",
+    pr4: "<strong>వాట్సాప్‌లో ఆర్డర్</strong>చాట్‌లోనే ఫోటోలు, ధరలు",
+    shopH: "వేడుకను బట్టి షాపింగ్", shopP: "ప్రతి వస్తువు చేతితో తయారు చేసినది. రంగులు, వివరాల కోసం ఫోటోపై నొక్కండి.",
+    searchPh: "కలశం, పళ్లెం, పసుపు, గజ్రా… వెతకండి",
+    sortF: "ముఖ్యమైనవి", sortL: "ధర: తక్కువ నుండి ఎక్కువ", sortH: "ధర: ఎక్కువ నుండి తక్కువ", sortN: "పేరు ప్రకారం",
+    emptyH: "మీ వెతుకులాటకు ఏమీ దొరకలేదు",
+    emptyP: "“పసుపు”, “కలశం”, “పళ్లెం” లేదా “గజ్రా” అని వెతకండి, లేదా <button type=\"button\" class=\"link-btn\" id=\"resetFilters\">అన్నీ చూపించండి</button>.",
+    rentH: "మీ వేడుకకు అద్దెకు", rentP: "ఒక్క రోజు కోసం కావలసిన పెద్ద వస్తువులు. అద్దె, అడ్వాన్స్, ఖాళీ తేదీల కోసం వాట్సాప్‌లో అడగండి.",
+    vidH: "దగ్గరగా చూడండి", vidP: "మా కుండల చిన్న వీడియోలు, నేరుగా మా వర్క్‌షాప్ నుండి. ప్లే చేయడానికి నొక్కండి.",
+    howH: "ఒక్క వాట్సాప్ మెసేజ్‌తో ఆర్డర్",
+    s1h: "మీ వస్తువులు ఎంచుకోండి", s1p: "ఏ వస్తువుపైనైనా “వాట్సాప్‌లో ఆర్డర్” నొక్కండి, లేదా కొన్నింటిని మీ లిస్ట్‌లో చేర్చి ఒకేసారి పంపండి. మీ మనసులో ఉన్న డిజైన్ ఫోటో కూడా పంపవచ్చు.",
+    s2h: "మీ రంగులు చెప్పండి", s2p: "మీ చీర లేదా థీమ్ రంగులు, వేడుక తేదీ చెప్పండి. ధర, రంగులు, సమయం మీతో మాట్లాడి ఖరారు చేస్తాం.",
+    s3h: "మీ ఇంటికే డెలివరీ", s3p: "రెడీ వస్తువులు 24–48 గంటల్లో పంపిస్తాం. మీ డిజైన్ ఆర్డర్లకు 3–7 రోజులు పడుతుంది. బబుల్ ప్యాక్ చేసి కొరియర్‌లో దేశమంతటా పంపిస్తాం.",
+    custH: "మీ పెళ్లికి సరిపోయేలా తయారీ",
+    custP: "పూల ఆభరణాలు, కుండలు, వరమాలలు, సారె పెట్టెలు అన్నీ మీ దుస్తుల రంగుల్లో తయారు చేస్తాం. 10 కంటే ఎక్కువ రిటర్న్ గిఫ్ట్‌లకు ప్రత్యేక ధరలు.",
+    fName: "మీ పేరు", fCer: "వేడుక", fDate: "వేడుక తేదీ", fCol: "రంగులు", fColPh: "ఉదా: పసుపు, గులాబీ",
+    fNeed: "మీకు ఏం కావాలి", fNeedPh: "ఉదా: 1 పెళ్లికూతురు పూల సెట్ + తోడుపెళ్లికూతుళ్లకు 10 గజ్రాలు",
+    fSend: "వాట్సాప్‌లో నా అభ్యర్థన పంపండి",
+    o1: "పసుపు", o2: "మెహందీ", o3: "పెళ్లి", o4: "సంగీత్ & రిసెప్షన్", o5: "నిశ్చితార్థం", o6: "పూజ / గృహప్రవేశం",
+    faqH: "ప్రశ్నలు",
+    q1: "ఆర్డర్ ఎలా చేయాలి?",
+    a1: "ఏ వస్తువుపైనైనా “వాట్సాప్‌లో ఆర్డర్” నొక్కండి, లేదా వస్తువులను మీ లిస్ట్‌లో చేర్చి “లిస్ట్ వాట్సాప్‌లో పంపండి” నొక్కండి. లభ్యత, రంగులు ఖరారు చేసి, తర్వాత పేమెంట్ వివరాలు పంపిస్తాం.",
+    q2: "నా దుస్తులకు సరిపోయేలా తయారు చేస్తారా?",
+    a2: "అవును. పూల ఆభరణాలు, అలంకరించిన కొబ్బరి కుడకలు, వరమాలలు, సారె పెట్టెలు అన్నీ మీ చీర, లెహంగా లేదా పెళ్లి థీమ్ రంగుల్లో తయారు చేస్తాం.",
+    q3: "డెలివరీకి ఎంత సమయం పడుతుంది?",
+    a3: "రెడీ వస్తువులు 24–48 గంటల్లో పంపిస్తాం. మీ డిజైన్ ఆర్డర్లకు సంఖ్యను బట్టి సాధారణంగా 3–7 రోజులు పడుతుంది. ఎక్స్‌ప్రెస్ కొరియర్‌లో దేశమంతటా పంపిస్తాం.",
+    q4: "రిటర్న్ గిఫ్ట్‌లకు బల్క్ ధరలు ఉన్నాయా?",
+    a4: "అవును. కుంకుమ భరిణెలు, తోడుపెళ్లికూతుళ్ల గజ్రాలు, కానుక బుట్టలు వంటి 10 కంటే ఎక్కువ వస్తువుల ఆర్డర్లకు ప్రత్యేక ధరలు ఉన్నాయి.",
+    footP: "చేతితో తయారు చేసిన పెళ్లి, పూజ సామగ్రి: కలశం కుండలు, పూల ఆభరణాలు, హారతి పళ్లేలు, పీటలు, సారె పెట్టెలు.",
+    ftWa: "వాట్సాప్", ftCall: "కాల్", ftIg: "ఇన్‌స్టాగ్రామ్",
+    listH: "మీ ఆర్డర్ లిస్ట్", estTotal: "అంచనా మొత్తం", sendList: "లిస్ట్ వాట్సాప్‌లో పంపండి",
+    cat_all: "అన్నీ", cat_rental: "అద్దెకు", cat_pots: "కలశాలు & కుండలు", cat_floral: "పూల ఆభరణాలు", cat_garlands: "వరమాలలు & గజ్రాలు",
+    cat_thalis: "హారతి పళ్లేలు", cat_chowki: "పెళ్లి పీటలు", cat_boxes: "సారె పెట్టెలు & బుట్టలు", cat_accessories: "పెళ్లి సామగ్రి"
+};
+
+const NOTE_TE = {
+    "each": "ఒక్కొక్కటి", "per day": "రోజుకు", "per pair": "జతకు", "per pair, by design": "జతకు, డిజైన్‌ను బట్టి",
+    "per piece": "ఒక్కొక్కటి", "per platter": "ఒక్క పళ్లెం", "per set": "సెట్‌కు", "per stool": "ఒక్క పీట",
+    "3-piece set": "3 వస్తువుల సెట్", "6 colours": "6 రంగులు", "box of 8 bracelets": "8 బ్రేస్‌లెట్ల పెట్టె",
+    "card of 4 pairs": "4 జతల కార్డు", "complete 4-piece set": "పూర్తి 4 వస్తువుల సెట్", "complete bridal set": "పూర్తి పెళ్లికూతురు సెట్",
+    "complete thali & kalash": "పళ్లెం & కలశం పూర్తి సెట్", "pack of 12 pieces": "12 ముక్కల ప్యాక్", "pack of 6 (₹50 each)": "6 ప్యాక్ (ఒక్కొక్కటి ₹50)",
+    "per basket": "ఒక్క బుట్ట", "per chunri": "ఒక్క చున్నీ", "per pair (2 garlands)": "జతకు (2 దండలు)", "sacred stone set": "రాతి సెట్",
+    "starting price": "ప్రారంభ ధర"
+};
+const BADGE_TE = {
+    "new arrival": "కొత్తది", "for rent": "అద్దెకు", "sale & rent": "అమ్మకం & అద్దె", "best seller": "ఎక్కువ అమ్ముడయ్యేది",
+    "best value": "మంచి విలువ", "box of 8": "8 పెట్టె", "bridal trousseau": "పెళ్లి సారె", "custom colors": "మీ రంగుల్లో",
+    "eco-friendly": "పర్యావరణ హితం", "gift special": "కానుక ప్రత్యేకం", "gold zari": "బంగారు జరీ", "hair accessory": "జడ అలంకరణ",
+    "hand embossed": "చేతి ఎంబాస్ పని", "heritage brass": "సాంప్రదాయ ఇత్తడి", "pack of 6": "6 ప్యాక్", "pasupu kotadam": "పసుపు కొట్టడం",
+    "return gifts": "రిటర్న్ గిఫ్ట్‌లు", "ritual essential": "వేడుకకు అవసరం", "royal brass": "రాయల్ ఇత్తడి", "royal trousseau": "రాయల్ సారె",
+    "sacred ritual": "పవిత్ర వేడుక", "silver finish": "వెండి ఫినిష్", "special price": "ప్రత్యేక ధర", "wedding pair": "పెళ్లి జంట"
+};
+const COLOUR_TE = {
+    "3-Tier Stacked Banarasi Silk Boxes (₹990)": "3 అంచెల బనారసి పట్టు పెట్టెలు (₹990)", "American Diamond & Ruby (Box of 8)": "అమెరికన్ డైమండ్ & కెంపు (8 పెట్టె)",
+    "As shown": "ఫోటోలో ఉన్నట్టు", "Assorted Rose Colors": "రకరకాల గులాబీ రంగులు", "Auspicious Crimson Red": "ముదురు ఎరుపు",
+    "Big pot": "పెద్ద కుండ", "Bridal Magenta Pink & Gold Pair (₹790)": "మెజెంటా పింక్ & బంగారు జంట (₹790)", "Chrome Silver Finish": "క్రోమ్ వెండి ఫినిష్",
+    "Crimson Red": "ముదురు ఎరుపు", "Emerald Green & Maroon": "పచ్చ & మెరూన్", "Emerald Leaf Green": "ఆకుపచ్చ", "Full set": "పూర్తి సెట్",
+    "Gold & Crimson Red": "బంగారు & ముదురు ఎరుపు", "Gold & Royal Blue Kudakalu": "బంగారు & నీలం కుడకలు", "Golden Peacock Meenakari": "బంగారు నెమలి మీనాకారి",
+    "Green with gold kolam": "బంగారు ముగ్గుతో ఆకుపచ్చ", "Kundan Gold Plated (Box of 8)": "కుందన్ బంగారు పూత (8 పెట్టె)", "Magenta Raw Silk": "మెజెంటా పట్టు",
+    "Multicolor Kundan Brass": "రంగుల కుందన్ ఇత్తడి", "Natural Bamboo & Gold": "వెదురు & బంగారు", "Natural Grey Granite Stone": "బూడిద రంగు గ్రానైట్ రాయి",
+    "Natural Grey Stone": "బూడిద రంగు రాయి", "Orange & green": "నారింజ & ఆకుపచ్చ", "Other side": "మరో వైపు", "Pink with stones": "రాళ్లతో గులాబీ",
+    "Pot with jalleda": "జల్లెడతో కుండ", "Rani Pink & Gold Scallop": "రాణీ పింక్ & బంగారు అంచు", "Rani Pink & Sky Blue": "రాణీ పింక్ & ఆకాశ నీలం",
+    "Red & yellow": "ఎరుపు & పసుపు", "Red Brocade & Bamboo Basket": "ఎరుపు బ్రొకేడ్ & వెదురు బుట్ట", "Red Organza Drawstring Platter": "ఎరుపు ఆర్గాంజా పళ్లెం",
+    "Red flower on gold": "బంగారు మీద ఎరుపు పువ్వు", "Rings with pearls": "ముత్యాల వలయాలు", "Royal Blue & Gold": "నీలం & బంగారు",
+    "Royal Blue & Red": "నీలం & ఎరుపు", "Royal Brass & Pearls": "ఇత్తడి & ముత్యాలు", "Shimmering Gold": "మెరిసే బంగారు",
+    "Side Profile & Legs": "పక్క వైపు & కాళ్లు", "Silver Foil (Top & Side Views)": "వెండి ఫాయిల్ (పై & పక్క వైపు)", "Silver with Multicolor Beads": "రంగు పూసలతో వెండి",
+    "Sunset Orange & Magenta Pair (₹850)": "నారింజ & మెజెంటా జంట (₹850)", "Traditional Cream & Red": "క్రీమ్ & ఎరుపు", "Turmeric Yellow & Maroon": "పసుపు & మెరూన్",
+    "Yellow & Pink Lotus Fruit Baskets": "పసుపు & గులాబీ తామర బుట్టలు", "Yellow & green": "పసుపు & ఆకుపచ్చ", "red": "ఎరుపు"
+};
+const OCC_TE = {
+    "anniversary": "వార్షికోత్సవం", "baby shower": "సీమంతం", "bharatanatyam": "భరతనాట్యం", "daily wear": "రోజువారీ", "engagement": "నిశ్చితార్థం",
+    "family functions": "కుటుంబ వేడుకలు", "festivals": "పండుగలు", "gifting": "కానుకలు", "haldi": "పసుపు", "haldi rituals": "పసుపు వేడుక",
+    "housewarming": "గృహప్రవేశం", "mehendi": "మెహందీ", "navratri": "నవరాత్రి", "pellikuthuru": "పెళ్లికూతురు", "pooja": "పూజ",
+    "raksha bandhan": "రాఖీ పండుగ", "reception": "రిసెప్షన్", "rituals": "వేడుకలు", "sangeet": "సంగీత్", "trousseau": "సారె",
+    "trousseau packing": "సారె ప్యాకింగ్", "varalakshmi pooja": "వరలక్ష్మీ పూజ", "varalakshmi vratham": "వరలక్ష్మీ వ్రతం", "wedding": "పెళ్లి"
+};
+
+function pTitle(p) { return LANG === "te" && p.title_te ? p.title_te : p.title; }
+function pDesc(p) { return LANG === "te" && p.description_te ? p.description_te : p.description; }
+function pCat(p) { return LANG === "te" && TE["cat_" + p.category] ? TE["cat_" + p.category] : p.categoryName; }
+function tNote(n) { return LANG === "te" && n && NOTE_TE[n] ? NOTE_TE[n] : n; }
+function tColour(c) { return LANG === "te" && COLOUR_TE[c] ? COLOUR_TE[c] : c; }
+function tOcc(o) { return LANG === "te" && OCC_TE[String(o).toLowerCase()] ? OCC_TE[String(o).toLowerCase()] : o; }
+function tBadge(b) {
+    if (LANG !== "te" || !b) return b;
+    const m = String(b).match(/^(.*?)\s*(\(.*\))?$/);
+    const te = BADGE_TE[(m[1] || "").toLowerCase()];
+    return te ? te + (m[2] ? " " + m[2].replace(/\s*Pcs/i, "").replace(/Pairs/i, "జతలు") : "") : b;
+}
+// in Telugu the WhatsApp message also carries the English name, so the shop knows the exact item
+function msgTitle(p) { return LANG === "te" && p.title_te ? p.title_te + " (" + p.title + ")" : p.title; }
+
+function applyLang() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+        if (el._en == null) el._en = el.innerHTML;
+        const te = TE[el.dataset.i18n];
+        el.innerHTML = LANG === "te" && te ? te : el._en;
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        if (el._enPh == null) el._enPh = el.getAttribute("placeholder") || "";
+        const te = TE[el.dataset.i18nPh];
+        el.setAttribute("placeholder", LANG === "te" && te ? te : el._enPh);
+    });
+    document.querySelectorAll("[data-lang-toggle]").forEach((b) => {
+        b.textContent = LANG === "te" ? "English" : "తెలుగు";
+        b.setAttribute("aria-label", LANG === "te" ? "Switch to English" : "తెలుగులో చూడండి");
+        b.setAttribute("lang", LANG === "te" ? "en" : "te");
+    });
+    document.querySelectorAll('[data-wa="general"]').forEach((a) => {
+        a.href = waLink(L("Namaste! I'd like to know more about your wedding crafts.", "నమస్తే! మీ పెళ్లి అలంకరణ వస్తువుల గురించి తెలుసుకోవాలి."));
+    });
+}
+
+function setLang(lang) {
+    LANG = lang === "te" ? "te" : "en";
+    try { localStorage.setItem("dhanalaxmi_lang", LANG); } catch (e) {}
+    applyLang();
+    if (PRODUCTS.length) { renderChips(); renderProducts(); renderRentals(); renderReels(); }
+    renderCart();
+}
 
 let PRODUCTS = [];
 const state = { cat: "all", search: "", sort: "featured" };
@@ -598,36 +773,38 @@ function hasRange(p) { return hasPrice(p) && Number(p.priceMax) > Number(p.price
 function isRental(p) { return p.category === "rental"; }
 function canRent(p) { return isRental(p) || p.rental === true; }
 function priceText(p) { return hasRange(p) ? money(p.price) + " – " + money(p.priceMax) : money(p.price); }
+const perDay = (p) => tNote(p.priceNote || "per day");
 
 function priceHTML(p) {
     if (isRental(p)) {
-        if (!hasPrice(p)) return '<div class="price"><span class="ask">Rent price on request</span></div>';
-        return '<div class="price"><strong>' + money(p.price) + '</strong><span>' + esc(p.priceNote || "per day") + '</span></div>' +
-            (Number(p.deposit) > 0 ? '<div class="deposit">' + money(p.deposit) + ' refundable advance</div>' : "");
+        if (!hasPrice(p)) return '<div class="price"><span class="ask">' + L("Rent price on request", "అద్దె ధర కోసం అడగండి") + '</span></div>';
+        return '<div class="price"><strong>' + money(p.price) + '</strong><span>' + esc(perDay(p)) + '</span></div>' +
+            (Number(p.deposit) > 0 ? '<div class="deposit">' + money(p.deposit) + L(" refundable advance", " అడ్వాన్స్ (తిరిగి ఇస్తాం)") + '</div>' : "");
     }
-    const also = canRent(p) ? '<div class="deposit">Also available on rent</div>' : "";
-    if (!hasPrice(p)) return '<div class="price"><span class="ask">Price on request</span>' +
-        (p.priceNote ? '<span>' + esc(p.priceNote) + '</span>' : "") + '</div>' + also;
-    return '<div class="price"><strong>' + priceText(p) + '</strong><span>' + esc(p.priceNote) + '</span></div>' + also;
+    const also = canRent(p) ? '<div class="deposit">' + L("Also available on rent", "అద్దెకు కూడా లభిస్తుంది") + '</div>' : "";
+    if (!hasPrice(p)) return '<div class="price"><span class="ask">' + L("Price on request", "ధర కోసం అడగండి") + '</span>' +
+        (p.priceNote ? '<span>' + esc(tNote(p.priceNote)) + '</span>' : "") + '</div>' + also;
+    return '<div class="price"><strong>' + priceText(p) + '</strong><span>' + esc(tNote(p.priceNote)) + '</span></div>' + also;
 }
 
 function itemMessage(p) {
     if (isRental(p)) {
-        const rent = hasPrice(p) ? money(p.price) + " " + (p.priceNote || "per day") : "please share the rent";
-        return "Namaste! I'd like to rent this from " + STORE.name + ":\n\n" +
-            "Item: " + p.title + "\n" +
-            "Rent: " + rent + "\n" +
-            (Number(p.deposit) > 0 ? "Advance: " + money(p.deposit) + " (refundable)\n" : "") +
-            "Dates I need it: \n\n" +
-            "Please confirm it is free on these dates.";
+        const rent = hasPrice(p) ? money(p.price) + " " + perDay(p) : L("please share the rent", "అద్దె ఎంతో చెప్పండి");
+        return L("Namaste! I'd like to rent this from ", "నమస్తే! ") + STORE.name + L(":\n\n", " నుండి ఇది అద్దెకు కావాలి:\n\n") +
+            L("Item: ", "వస్తువు: ") + msgTitle(p) + "\n" +
+            L("Rent: ", "అద్దె: ") + rent + "\n" +
+            (Number(p.deposit) > 0 ? L("Advance: ", "అడ్వాన్స్: ") + money(p.deposit) + L(" (refundable)\n", " (తిరిగి ఇచ్చేది)\n") : "") +
+            L("Dates I need it: \n\n", "కావలసిన తేదీలు: \n\n") +
+            L("Please confirm it is free on these dates.", "ఈ తేదీల్లో ఖాళీగా ఉందో చెప్పండి.");
     }
-    const price = !hasPrice(p) ? "please share the price"
-        : priceText(p) + (p.priceNote ? " (" + p.priceNote + ")" : "");
-    return "Namaste! I'd like to " + (canRent(p) ? "buy or rent" : "order") + " this from " + STORE.name + ":\n\n" +
-        "Product: " + p.title + "\n" +
-        "Colour / option: " + colourOf(p) + "\n" +
-        "Price: " + price + "\n\n" +
-        "Please confirm availability and delivery time.";
+    const price = !hasPrice(p) ? L("please share the price", "ధర చెప్పండి")
+        : priceText(p) + (p.priceNote ? " (" + tNote(p.priceNote) + ")" : "");
+    return L("Namaste! I'd like to " + (canRent(p) ? "buy or rent" : "order") + " this from " + STORE.name + ":\n\n",
+             "నమస్తే! " + STORE.name + " నుండి ఇది " + (canRent(p) ? "కొనాలి లేదా అద్దెకు కావాలి" : "ఆర్డర్ చేయాలి") + ":\n\n") +
+        L("Product: ", "వస్తువు: ") + msgTitle(p) + "\n" +
+        L("Colour / option: ", "రంగు / డిజైన్: ") + tColour(colourOf(p)) + "\n" +
+        L("Price: ", "ధర: ") + price + "\n\n" +
+        L("Please confirm availability and delivery time.", "లభ్యత, డెలివరీ సమయం చెప్పండి.");
 }
 
 /* ---------- Cart (saved in this browser) ---------- */
@@ -648,7 +825,7 @@ function addToCart(id) {
     const line = cart.find((c) => c.id === id && c.color === color);
     if (line) line.qty += 1; else cart.push({ id, color, qty: 1 });
     saveCart();
-    toast("Added to your list");
+    toast(L("Added to your list", "మీ లిస్ట్‌లో చేర్చాం"));
 }
 
 function changeQty(index, delta) {
@@ -669,7 +846,8 @@ function renderCart() {
     const body = $("drawerBody");
     const foot = $("drawerFoot");
     if (!lines.length) {
-        body.innerHTML = '<div class="drawer-empty"><p><strong>Your list is empty.</strong></p><p>Add pieces from the shop and send them to us in one WhatsApp message.</p></div>';
+        body.innerHTML = '<div class="drawer-empty"><p><strong>' + L("Your list is empty.", "మీ లిస్ట్ ఖాళీగా ఉంది.") + '</strong></p><p>' +
+            L("Add pieces from the shop and send them to us in one WhatsApp message.", "షాప్ నుండి వస్తువులు చేర్చి, ఒకే వాట్సాప్ మెసేజ్‌లో మాకు పంపండి.") + '</p></div>';
         foot.hidden = true;
         return;
     }
@@ -685,34 +863,36 @@ function renderCart() {
         const sub = fixed(p) ? Number(p.price) * c.qty : 0;
         total += sub;
         if (isRental(p)) rentals += 1; else if (!fixed(p)) unpriced += 1;
+        const rentEach = () => money(p.price) + L("/day", "/రోజు") + (Number(p.deposit) > 0 ? " + " + money(p.deposit) + L(" advance", " అడ్వాన్స్") : "");
         const each = isRental(p)
-            ? (hasPrice(p) ? money(p.price) + "/day" + (Number(p.deposit) > 0 ? " + " + money(p.deposit) + " advance" : "") : "On rent · price on request")
-            : fixed(p) ? money(p.price) + " each" : hasRange(p) ? priceText(p) + " by design" : "Price on request";
+            ? (hasPrice(p) ? rentEach() : L("On rent · price on request", "అద్దెకు · ధర అడగండి"))
+            : fixed(p) ? money(p.price) + L(" each", " ఒక్కొక్కటి") : hasRange(p) ? priceText(p) + L(" by design", " డిజైన్‌ను బట్టి") : L("Price on request", "ధర కోసం అడగండి");
         return '<div class="line-item">' +
             '<img src="' + esc(img.url) + '" alt="">' +
-            '<div><h3>' + esc(p.title) + '</h3>' +
-            '<div class="line-meta">' + esc(c.color) + ' · ' + each + '</div>' +
+            '<div><h3>' + esc(pTitle(p)) + '</h3>' +
+            '<div class="line-meta">' + esc(tColour(c.color)) + ' · ' + each + '</div>' +
             '<div class="line-row"><span class="stepper">' +
             '<button type="button" data-qty="-1" data-i="' + i + '" aria-label="One less">−</button>' +
             '<span>' + c.qty + '</span>' +
             '<button type="button" data-qty="1" data-i="' + i + '" aria-label="One more">+</button></span>' +
-            '<strong>' + (fixed(p) ? money(sub) : isRental(p) ? "On rent" : "To confirm") + '</strong></div>' +
-            '<button type="button" class="link-btn" data-remove="' + i + '">Remove</button></div></div>';
+            '<strong>' + (fixed(p) ? money(sub) : isRental(p) ? L("On rent", "అద్దెకు") : L("To confirm", "ఖరారు చేయాలి")) + '</strong></div>' +
+            '<button type="button" class="link-btn" data-remove="' + i + '">' + L("Remove", "తీసేయండి") + '</button></div></div>';
     }).join("");
     $("cartTotal").textContent = money(total) + (unpriced || rentals ? " +" : "");
     const notes = [];
-    if (rentals) notes.push("Rent and refundable advance are confirmed on WhatsApp with your dates.");
-    if (unpriced) notes.push((unpriced === 1 ? "1 item is" : unpriced + " items are") + " priced on WhatsApp.");
-    $("cartNote").textContent = notes.length ? notes.join(" ") + " We confirm everything before you pay."
-        : "We confirm availability, colours and delivery before you pay.";
+    if (rentals) notes.push(L("Rent and refundable advance are confirmed on WhatsApp with your dates.", "అద్దె, తిరిగి ఇచ్చే అడ్వాన్స్ మీ తేదీలతో వాట్సాప్‌లో ఖరారు చేస్తాం."));
+    if (unpriced) notes.push(L((unpriced === 1 ? "1 item is" : unpriced + " items are") + " priced on WhatsApp.", unpriced + " వస్తువుల ధర వాట్సాప్‌లో చెబుతాం."));
+    $("cartNote").textContent = notes.length ? notes.join(" ") + L(" We confirm everything before you pay.", " చెల్లించే ముందు అన్నీ ఖరారు చేస్తాం.")
+        : L("We confirm availability, colours and delivery before you pay.", "చెల్లించే ముందు లభ్యత, రంగులు, డెలివరీ ఖరారు చేస్తాం.");
     const lineText = (p, c) => isRental(p)
-        ? (hasPrice(p) ? money(p.price) + "/day" + (Number(p.deposit) > 0 ? " + " + money(p.deposit) + " advance" : "") : "rent please")
-        : fixed(p) ? money(p.price * c.qty) : hasRange(p) ? priceText(p) + " by design" : "price please";
-    const listText = lines.map((l, i) => (i + 1) + ". " + (isRental(l.p) ? "[RENT] " : "") + l.p.title + " [" + l.c.color + "] x" + l.c.qty + " = " +
+        ? (hasPrice(p) ? money(p.price) + L("/day", "/రోజు") + (Number(p.deposit) > 0 ? " + " + money(p.deposit) + L(" advance", " అడ్వాన్స్") : "") : L("rent please", "అద్దె చెప్పండి"))
+        : fixed(p) ? money(p.price * c.qty) : hasRange(p) ? priceText(p) + L(" by design", " డిజైన్‌ను బట్టి") : L("price please", "ధర చెప్పండి");
+    const listText = lines.map((l, i) => (i + 1) + ". " + (isRental(l.p) ? L("[RENT] ", "[అద్దె] ") : "") + msgTitle(l.p) + " [" + tColour(l.c.color) + "] x" + l.c.qty + " = " +
         lineText(l.p, l.c)).join("\n");
-    $("cartSend").href = waLink("Namaste! I'd like to order these from " + STORE.name + ":\n\n" + listText + "\n\nEstimated total: " + money(total) +
-        (unpriced || rentals ? " + items to confirm" : "") + (rentals ? "\nDates for rental items: " : "") +
-        "\n\nPlease confirm availability and delivery dates.");
+    $("cartSend").href = waLink(L("Namaste! I'd like to order these from " + STORE.name + ":\n\n", "నమస్తే! " + STORE.name + " నుండి ఇవి ఆర్డర్ చేయాలి:\n\n") +
+        listText + L("\n\nEstimated total: ", "\n\nఅంచనా మొత్తం: ") + money(total) +
+        (unpriced || rentals ? L(" + items to confirm", " + ఖరారు చేయాల్సినవి") : "") + (rentals ? L("\nDates for rental items: ", "\nఅద్దె వస్తువుల తేదీలు: ") : "") +
+        L("\n\nPlease confirm availability and delivery dates.", "\n\nలభ్యత, డెలివరీ తేదీలు చెప్పండి."));
     foot.hidden = false;
 }
 
@@ -723,7 +903,10 @@ function filtered() {
         if (state.cat === "rental" && !canRent(p)) return false;
         if (state.cat !== "all" && state.cat !== "rental" && p.category !== state.cat) return false;
         if (!q) return true;
-        const hay = [p.title, p.description, p.categoryName, (p.occasion || []).join(" "), p.images.map((i) => i.color).join(" ")].join(" ").toLowerCase();
+        const occ = p.occasion || [];
+        const hay = [p.title, p.title_te, p.description, p.description_te, p.categoryName, TE["cat_" + p.category],
+            occ.join(" "), occ.map((o) => OCC_TE[String(o).toLowerCase()] || "").join(" "),
+            p.images.map((i) => i.color + " " + (COLOUR_TE[i.color] || "")).join(" ")].join(" ").toLowerCase();
         return hay.includes(q);
     });
     // items without a price always go last
@@ -733,7 +916,7 @@ function filtered() {
     };
     if (state.sort === "price-low") list.sort(byPrice(1));
     if (state.sort === "price-high") list.sort(byPrice(-1));
-    if (state.sort === "name") list.sort((a, b) => a.title.localeCompare(b.title));
+    if (state.sort === "name") list.sort((a, b) => pTitle(a).localeCompare(pTitle(b), LANG));
     return list;
 }
 
@@ -745,7 +928,7 @@ function renderChips() {
         if (c.id !== "all" && !n) return "";
         const on = state.cat === c.id;
         return '<button type="button" class="chip' + (on ? " active" : "") + '" data-cat="' + c.id + '" aria-pressed="' + on + '">' +
-            esc(c.label) + '<span class="n">' + n + '</span></button>';
+            esc(LANG === "te" ? TE["cat_" + c.id] || c.label : c.label) + '<span class="n">' + n + '</span></button>';
     }).join("");
 }
 
@@ -753,36 +936,54 @@ function cardHTML(p) {
     const img = p.images[p.sel || 0] || p.images[0] || {};
     const sw = p.images.length > 1
         ? '<div class="swatches">' + p.images.map((im, i) =>
-            '<button type="button" class="swatch' + (i === (p.sel || 0) ? " active" : "") + '" style="background:' + esc(im.thumb || "#ccc") + '" data-swatch="' + i + '" data-id="' + esc(p.id) + '" aria-label="' + esc(im.color) + '" title="' + esc(im.color) + '"></button>').join("") +
-          '<span class="swatch-label">' + esc(img.color) + '</span></div>'
+            '<button type="button" class="swatch' + (i === (p.sel || 0) ? " active" : "") + '" style="background:' + esc(im.thumb || "#ccc") + '" data-swatch="' + i + '" data-id="' + esc(p.id) + '" aria-label="' + esc(tColour(im.color)) + '" title="' + esc(tColour(im.color)) + '"></button>').join("") +
+          '<span class="swatch-label">' + esc(tColour(img.color)) + '</span></div>'
         : "";
+    const title = pTitle(p);
     return '<article class="card" data-card="' + esc(p.id) + '">' +
-        '<button type="button" class="card-media" data-open="' + esc(p.id) + '" aria-label="View ' + esc(p.title) + '">' +
-        '<img src="' + esc(img.url) + '" alt="' + esc(p.title) + '" loading="lazy">' +
-        (p.badge ? '<span class="card-tag' + (canRent(p) ? " rent" : "") + '">' + esc(p.badge) + '</span>' : "") +
-        (p.video ? '<span class="card-video" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video</span>' : "") +
+        '<button type="button" class="card-media" data-open="' + esc(p.id) + '" aria-label="' + esc(L("View ", "చూడండి: ") + title) + '">' +
+        '<img src="' + esc(img.url) + '" alt="' + esc(title) + '" loading="lazy">' +
+        (p.badge ? '<span class="card-tag' + (canRent(p) ? " rent" : "") + '">' + esc(tBadge(p.badge)) + '</span>' : "") +
+        (p.video ? '<span class="card-video" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' + L("Video", "వీడియో") + '</span>' : "") +
         '</button>' +
-        '<div class="card-cat">' + esc(p.categoryName) + '</div>' +
-        '<h3><button type="button" data-open="' + esc(p.id) + '">' + esc(p.title) + '</button></h3>' +
+        '<div class="card-cat">' + esc(pCat(p)) + '</div>' +
+        '<h3><button type="button" data-open="' + esc(p.id) + '">' + esc(title) + '</button></h3>' +
         sw +
         priceHTML(p) +
         '<div class="card-actions">' +
-        '<a class="btn btn-line-green btn-sm" target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">' + (isRental(p) ? "Ask to rent" : "Order on WhatsApp") + '</a>' +
-        '<button type="button" class="btn btn-line btn-sm" data-add="' + esc(p.id) + '" aria-label="Add ' + esc(p.title) + ' to your list">+ List</button>' +
+        '<a class="btn btn-line-green btn-sm" target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">' + (isRental(p) ? L("Ask to rent", "అద్దెకు అడగండి") : L("Order on WhatsApp", "వాట్సాప్‌లో ఆర్డర్")) + '</a>' +
+        '<button type="button" class="btn btn-line btn-sm" data-add="' + esc(p.id) + '" aria-label="' + esc(L("Add " + title + " to your list", title + ": లిస్ట్‌లో చేర్చండి")) + '">' + L("+ List", "+ లిస్ట్") + '</button>' +
         '</div></article>';
+}
+
+/* 3D: cards rise into view as you scroll */
+const revealer = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("in"); revealer.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -40px 0px" })
+    : null;
+function reveal(container) {
+    if (!revealer) return;
+    container.querySelectorAll(".card, .reel").forEach((el, i) => {
+        el.classList.add("reveal");
+        el.style.transitionDelay = (i % 4) * 70 + "ms";
+        revealer.observe(el);
+    });
 }
 
 function renderProducts() {
     const list = filtered();
     $("grid").innerHTML = list.map(cardHTML).join("");
     $("empty").hidden = list.length > 0;
-    $("resultCount").textContent = list.length + (list.length === 1 ? " piece" : " pieces");
+    $("resultCount").textContent = list.length + L(list.length === 1 ? " piece" : " pieces", " వస్తువులు");
+    reveal($("grid"));
 }
 
 function renderRentals() {
     const list = PRODUCTS.filter(canRent);
     $("rent").hidden = list.length === 0;
     $("rentGrid").innerHTML = list.map(cardHTML).join("");
+    reveal($("rentGrid"));
 }
 
 function renderReels() {
@@ -790,9 +991,9 @@ function renderReels() {
     $("videos").hidden = list.length === 0;
     $("reels").innerHTML = list.map((p) =>
         '<figure class="reel">' +
-        '<video src="' + esc(p.video) + '" poster="' + esc(p.videoPoster || "") + '" controls muted playsinline preload="none" aria-label="Video of ' + esc(p.title) + '"></video>' +
-        '<figcaption><button type="button" data-open="' + esc(p.id) + '">' + esc(p.title) + '</button>' +
-        '<a target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">Order on WhatsApp</a></figcaption>' +
+        '<video src="' + esc(p.video) + '" poster="' + esc(p.videoPoster || "") + '" controls muted playsinline preload="none" aria-label="' + esc(L("Video of ", "వీడియో: ") + pTitle(p)) + '"></video>' +
+        '<figcaption><button type="button" data-open="' + esc(p.id) + '">' + esc(pTitle(p)) + '</button>' +
+        '<a target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">' + L("Order on WhatsApp", "వాట్సాప్‌లో ఆర్డర్") + '</a></figcaption>' +
         '</figure>').join("");
 }
 
@@ -816,27 +1017,33 @@ function openProduct(id) {
     const img = p.images[p.sel || 0] || p.images[0] || {};
     const thumbs = p.images.length > 1
         ? '<div class="thumbs">' + p.images.map((im, i) =>
-            '<button type="button" class="thumb' + (i === (p.sel || 0) ? " active" : "") + '" data-mswatch="' + i + '" data-id="' + esc(p.id) + '" aria-label="' + esc(im.color) + '"><img src="' + esc(im.url) + '" alt=""></button>').join("") + '</div>'
+            '<button type="button" class="thumb' + (i === (p.sel || 0) ? " active" : "") + '" data-mswatch="' + i + '" data-id="' + esc(p.id) + '" aria-label="' + esc(tColour(im.color)) + '"><img src="' + esc(im.url) + '" alt=""></button>').join("") + '</div>'
         : "";
+    const title = pTitle(p);
+    const desc = pDesc(p);
+    const occ = [...new Set((p.occasion || []).map(tOcc))];
+    const ticks = isRental(p)
+        ? L(["Available on rent for your ceremony", "The advance is returned in full when the item comes back", "Pick-up and return timing agreed on WhatsApp"],
+            ["మీ వేడుకకు అద్దెకు లభిస్తుంది", "వస్తువు తిరిగి వచ్చాక అడ్వాన్స్ పూర్తిగా తిరిగి ఇస్తాం", "తీసుకెళ్లే, తిరిగి ఇచ్చే సమయం వాట్సాప్‌లో మాట్లాడుకుందాం"])
+        : L(["Handmade", "Can be made in your colours", "Safely bubble-packed", "Bulk prices for 10+ pieces"],
+            ["చేతితో తయారీ", "మీ రంగుల్లో తయారు చేస్తాం", "బబుల్ ప్యాక్‌తో భద్రంగా", "10+ వస్తువులకు బల్క్ ధరలు"]);
     $("modalCard").innerHTML =
-        '<button type="button" class="icon-btn modal-close" data-close aria-label="Close">' +
+        '<button type="button" class="icon-btn modal-close" data-close aria-label="' + L("Close", "మూసివేయండి") + '">' +
         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>' +
-        '<div class="modal-gallery"><img src="' + esc(img.url) + '" alt="' + esc(p.title) + '">' + thumbs +
-        (p.video ? '<video class="modal-video" src="' + esc(p.video) + '" poster="' + esc(p.videoPoster || "") + '" controls muted playsinline preload="none" aria-label="Video of ' + esc(p.title) + '"></video>' : "") +
+        '<div class="modal-gallery"><img src="' + esc(img.url) + '" alt="' + esc(title) + '">' + thumbs +
+        (p.video ? '<video class="modal-video" src="' + esc(p.video) + '" poster="' + esc(p.videoPoster || "") + '" controls muted playsinline preload="none" aria-label="' + esc(L("Video of ", "వీడియో: ") + title) + '"></video>' : "") +
         '</div>' +
         '<div class="modal-info">' +
-        '<div class="card-cat">' + esc(p.categoryName) + '</div>' +
-        '<h2 id="modalTitle">' + esc(p.title) + '</h2>' +
+        '<div class="card-cat">' + esc(pCat(p)) + '</div>' +
+        '<h2 id="modalTitle">' + esc(title) + '</h2>' +
         priceHTML(p) +
-        (p.images.length > 1 ? '<p><strong>Colour:</strong> ' + esc(img.color) + '</p>' : "") +
-        (p.description && p.description !== p.title ? '<p>' + esc(p.description) + '</p>' : "") +
-        ((p.occasion || []).length ? '<div class="pill-row">' + p.occasion.map((o) => '<span class="pill">' + esc(o) + '</span>').join("") + '</div>' : "") +
-        (isRental(p)
-            ? '<ul class="ticks"><li>Available on rent for your ceremony</li><li>The advance is returned in full when the item comes back</li><li>Pick-up and return timing agreed on WhatsApp</li></ul>'
-            : '<ul class="ticks"><li>Handmade</li><li>Can be made in your colours</li><li>Safely bubble-packed</li><li>Bulk prices for 10+ pieces</li></ul>') +
+        (p.images.length > 1 ? '<p><strong>' + L("Colour:", "రంగు:") + '</strong> ' + esc(tColour(img.color)) + '</p>' : "") +
+        (desc && desc !== title ? '<p>' + esc(desc) + '</p>' : "") +
+        (occ.length ? '<div class="pill-row">' + occ.map((o) => '<span class="pill">' + esc(o) + '</span>').join("") + '</div>' : "") +
+        '<ul class="ticks">' + ticks.map((t) => '<li>' + t + '</li>').join("") + '</ul>' +
         '<div class="modal-actions">' +
-        '<a class="btn btn-green" target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">' + (isRental(p) ? "Ask to rent on WhatsApp" : "Order on WhatsApp") + '</a>' +
-        '<button type="button" class="btn btn-line" data-add="' + esc(p.id) + '" data-close-after>Add to my list</button>' +
+        '<a class="btn btn-green" target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">' + (isRental(p) ? L("Ask to rent on WhatsApp", "వాట్సాప్‌లో అద్దెకు అడగండి") : L("Order on WhatsApp", "వాట్సాప్‌లో ఆర్డర్")) + '</a>' +
+        '<button type="button" class="btn btn-line" data-add="' + esc(p.id) + '" data-close-after>' + L("Add to my list", "నా లిస్ట్‌లో చేర్చండి") + '</button>' +
         '</div></div>';
     if (!$("modal").classList.contains("open")) lastFocus = document.activeElement;
     $("modal").classList.add("open");
@@ -886,6 +1093,8 @@ function toast(msg) {
 document.addEventListener("click", (e) => {
     const t = e.target.closest("button, a");
     if (!t) { if (e.target.id === "overlay" || e.target.id === "modal") closeAll(); return; }
+    if (t.hasAttribute("data-lang-toggle")) return setLang(LANG === "te" ? "en" : "te");
+    if (t.id === "resetFilters") { state.search = ""; $("search").value = ""; return setCategory("all"); }
     if (t.dataset.cat) return setCategory(t.dataset.cat);
     if (t.dataset.open) return openProduct(t.dataset.open);
     if (t.dataset.add) { addToCart(t.dataset.add); if (t.hasAttribute("data-close-after")) closeAll(); return; }
@@ -905,30 +1114,59 @@ $("menuBtn").addEventListener("click", () => {
 });
 $("search").addEventListener("input", (e) => { state.search = e.target.value; renderProducts(); });
 $("sort").addEventListener("change", (e) => { state.sort = e.target.value; renderProducts(); });
-$("resetFilters").addEventListener("click", () => { state.search = ""; $("search").value = ""; setCategory("all"); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
 window.addEventListener("scroll", () => { $("header").classList.toggle("scrolled", window.scrollY > 8); }, { passive: true });
 
 $("customForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const v = (id) => ($(id).value || "").trim();
-    const msg = "Namaste! I'd like a custom order from " + STORE.name + ":\n\n" +
-        "Name: " + (v("cName") || "-") + "\n" +
-        "Ceremony: " + v("cOccasion") + "\n" +
-        "Event date: " + (v("cDate") || "-") + "\n" +
-        "Colours: " + (v("cColors") || "-") + "\n" +
-        "What I need: " + (v("cNotes") || "-") + "\n\n" +
-        "Please share design options and a quote.";
+    const sel = $("cOccasion");
+    const msg = L("Namaste! I'd like a custom order from " + STORE.name + ":\n\n", "నమస్తే! " + STORE.name + " నుండి నా డిజైన్ ఆర్డర్ కావాలి:\n\n") +
+        L("Name: ", "పేరు: ") + (v("cName") || "-") + "\n" +
+        L("Ceremony: ", "వేడుక: ") + (sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : v("cOccasion")) + "\n" +
+        L("Event date: ", "వేడుక తేదీ: ") + (v("cDate") || "-") + "\n" +
+        L("Colours: ", "రంగులు: ") + (v("cColors") || "-") + "\n" +
+        L("What I need: ", "కావలసినవి: ") + (v("cNotes") || "-") + "\n\n" +
+        L("Please share design options and a quote.", "డిజైన్లు, ధర చెప్పండి.");
     window.open(waLink(msg), "_blank", "noopener");
 });
 
-document.querySelectorAll('[data-wa="general"]').forEach((a) => {
-    a.href = waLink("Namaste! I'd like to know more about your wedding crafts.");
-});
 $("year").textContent = new Date().getFullYear();
+
+/* ---------- 3D: cards tilt toward the pointer, the hero photos follow the mouse ---------- */
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let tilted = null;
+    const untilt = (el) => { el.classList.remove("tilt"); el.style.removeProperty("--rx"); el.style.removeProperty("--ry"); };
+    document.addEventListener("pointermove", (e) => {
+        const m = e.target.closest ? e.target.closest(".card-media") : null;
+        if (tilted && tilted !== m) { untilt(tilted); tilted = null; }
+        if (!m) return;
+        const r = m.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        m.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
+        m.style.setProperty("--rx", ((0.5 - y) * 16).toFixed(2) + "deg");
+        m.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        m.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+        m.classList.add("tilt");
+        tilted = m;
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => { if (tilted) { untilt(tilted); tilted = null; } });
+    const hero = document.querySelector(".hero");
+    const photos = document.querySelector(".hero-photos");
+    hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        photos.style.setProperty("--hy", (x * 14).toFixed(2) + "deg");
+        photos.style.setProperty("--hx", (-y * 10).toFixed(2) + "deg");
+    }, { passive: true });
+    hero.addEventListener("pointerleave", () => { photos.style.setProperty("--hy", "0deg"); photos.style.setProperty("--hx", "0deg"); });
+}
 
 /* ---------- Start ---------- */
 async function start() {
+    applyLang();
     loadCart();
     renderCart();
     try {
@@ -948,8 +1186,8 @@ async function start() {
         console.error("Could not load products:", err);
         $("grid").innerHTML = "";
         $("empty").hidden = false;
-        $("empty").querySelector("h3").textContent = "Products could not load";
-        $("empty").querySelector("p").textContent = "Please refresh the page, or message us on WhatsApp.";
+        $("empty").querySelector("h3").textContent = L("Products could not load", "వస్తువులు లోడ్ కాలేదు");
+        $("empty").querySelector("p").textContent = L("Please refresh the page, or message us on WhatsApp.", "పేజీని రిఫ్రెష్ చేయండి, లేదా వాట్సాప్‌లో మెసేజ్ చేయండి.");
         return;
     }
     renderChips();

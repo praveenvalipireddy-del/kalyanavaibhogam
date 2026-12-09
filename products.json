@@ -2,12 +2,14 @@
   {
     "id": "rent_rolu_rokali",
     "title": "Painted Wooden Rolu with Rokali Sticks",
+    "title_te": "రోలు & రోకళ్ళు (పెయింట్ చేసిన చెక్క రోలు)",
     "category": "rental",
     "categoryName": "For rent",
     "price": 300,
     "priceNote": "per day",
     "badge": "For rent",
     "description": "Brown wooden rolu painted with white kolam designs, with two long rokali sticks. Available on rent for the pasupu (turmeric) ritual.",
+    "description_te": "తెల్లని ముగ్గు డిజైన్లతో పెయింట్ చేసిన చెక్క రోలు, రెండు పొడవైన రోకళ్ళతో. పసుపు కొట్టే వేడుకకు అద్దెకు లభిస్తుంది.",
     "occasion": [
       "wedding",
       "haldi"
@@ -26,12 +28,14 @@
   {
     "id": "rent_tirugali",
     "title": "Yellow Painted Tirugali (Hand Grinder)",
+    "title_te": "పసుపు రంగు తిరుగలి",
     "category": "rental",
     "categoryName": "For rent",
     "price": 100,
     "priceNote": "per day",
     "badge": "For rent",
     "description": "Bright yellow painted tirugali with a handle, for the wedding ritual. Available on rent.",
+    "description_te": "హ్యాండిల్‌తో, ప్రకాశవంతమైన పసుపు రంగులో పెయింట్ చేసిన తిరుగలి, పెళ్లి వేడుకకు. అద్దెకు లభిస్తుంది.",
     "occasion": [
       "wedding",
       "haldi"
@@ -50,12 +54,14 @@
   {
     "id": "rent_yellow_bowl",
     "title": "Hand-Painted Yellow Kundana",
+    "title_te": "చేతితో పెయింట్ చేసిన పసుపు కుందన",
     "category": "rental",
     "categoryName": "For rent",
     "price": 100,
     "priceNote": "per day",
     "badge": "For rent",
     "description": "Large yellow kundana hand-painted with red flowers and green vines. Available on rent.",
+    "description_te": "ఎరుపు పువ్వులు, ఆకుపచ్చ తీగలతో చేతితో పెయింట్ చేసిన పెద్ద పసుపు కుందన. అద్దెకు లభిస్తుంది.",
     "occasion": [
       "wedding",
       "haldi"
@@ -74,12 +80,14 @@
   {
     "id": "rent_gold_pearl_set",
     "title": "Gold Pearl-Work Wedding Set: Big Pot, Jalleda & Kalash",
+    "title_te": "బంగారు రంగు ముత్యాల పని పెళ్లి సెట్: పెద్ద కుండ, జల్లెడ & కలశం",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": null,
     "priceNote": "3-piece set",
     "badge": "New arrival",
     "description": "A three-piece gold set finished with pearl and bead work: a large pot, a perforated jalleda that sits on top, and a small kalash.",
+    "description_te": "ముత్యాలు, పూసల పనితో అలంకరించిన మూడు వస్తువుల బంగారు రంగు సెట్: పెద్ద కుండ, దానిపై పెట్టే రంధ్రాల జల్లెడ, చిన్న కలశం.",
     "occasion": [
       "wedding"
     ],
@@ -105,12 +113,14 @@
   {
     "id": "pot_gold_namam",
     "title": "Gold Pot with Namam Stone-Work",
+    "title_te": "నామం రాళ్ల పనితో బంగారు రంగు కుండ",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": 1000,
     "priceNote": "each",
     "badge": "New arrival",
     "description": "Gold-painted pot with a stone-studded namam design and silver bead borders.",
+    "description_te": "రాళ్లు పొదిగిన నామం డిజైన్, వెండి పూసల అంచులతో బంగారు రంగు కుండ.",
     "occasion": [
       "wedding",
       "pooja"
@@ -129,12 +139,14 @@
   {
     "id": "pot_gold_circles",
     "title": "Gold Pot with Red & Green Bead Circles",
+    "title_te": "ఎరుపు & ఆకుపచ్చ పూసల వలయాలతో బంగారు రంగు కుండ",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": 800,
     "priceNote": "each",
     "badge": "New arrival",
     "description": "Gold pot with a red rim, finished with red and green bead circles and green stones.",
+    "description_te": "ఎరుపు అంచుతో బంగారు రంగు కుండ, ఎరుపు-ఆకుపచ్చ పూసల వలయాలు, ఆకుపచ్చ రాళ్లతో.",
     "occasion": [
       "wedding"
     ],
@@ -157,12 +169,14 @@
   {
     "id": "pot_pink_vine",
     "title": "Pink Pot with Gold Vine Stone-Work",
+    "title_te": "బంగారు తీగ రాళ్ల పనితో గులాబీ రంగు కుండ",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": 750,
     "priceNote": "each",
     "badge": "New arrival",
     "description": "Bright pink pot with a gold vine pattern, stone flowers and silver bead borders.",
+    "description_te": "బంగారు తీగ డిజైన్, రాళ్ల పువ్వులు, వెండి పూసల అంచులతో ప్రకాశవంతమైన గులాబీ రంగు కుండ.",
     "occasion": [
       "wedding"
     ],
@@ -180,12 +194,14 @@
   {
     "id": "pot_yellow_mirror",
     "title": "Yellow & Green Mirror-Work Pot",
+    "title_te": "పసుపు & ఆకుపచ్చ అద్దాల పని కుండ",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": 800,
     "priceNote": "each",
     "badge": "New arrival",
     "description": "Yellow and red pot with green mirror-work panels, pearls and red stones.",
+    "description_te": "ఆకుపచ్చ అద్దాల పని, ముత్యాలు, ఎరుపు రాళ్లతో పసుపు-ఎరుపు కుండ.",
     "occasion": [
       "haldi",
       "wedding"
@@ -209,12 +225,14 @@
   {
     "id": "pot_pearl_leaf",
     "title": "Red & Gold Pearl Pot with Green Stones",
+    "title_te": "ఆకుపచ్చ రాళ్లతో ఎరుపు & బంగారు ముత్యాల కుండ",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": 900,
     "priceNote": "each",
     "badge": "New arrival",
     "description": "Red and gold pot with a pearl-lined neck, green leaf stones and bead scroll work.",
+    "description_te": "ముత్యాల మెడ, ఆకుపచ్చ ఆకు రాళ్లు, పూసల అల్లిక పనితో ఎరుపు-బంగారు రంగు కుండ.",
     "occasion": [
       "wedding"
     ],
@@ -232,12 +250,14 @@
   {
     "id": "coconut_designs_new",
     "title": "Decorated Coconut Pairs (Kobbari Kudakalu): New Designs",
+    "title_te": "అలంకరించిన కొబ్బరి కుడకల జంటలు: కొత్త డిజైన్లు",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": 250,
     "priceNote": "per pair, by design",
     "badge": "New arrival",
     "description": "Decorated coconut pairs in four new designs. Pick a design to see it.",
+    "description_te": "నాలుగు కొత్త డిజైన్లలో అలంకరించిన కొబ్బరి కుడకల జంటలు. డిజైన్ చూడటానికి రంగుపై నొక్కండి.",
     "occasion": [
       "wedding",
       "haldi"
@@ -270,12 +290,14 @@
   {
     "id": "plate_kanyadanam",
     "title": "Hand-Painted Kanyadanam Plate",
+    "title_te": "చేతితో పెయింట్ చేసిన కన్యాదానం పళ్లెం",
     "category": "thalis",
     "categoryName": "Aarti Thalis & Platters",
     "price": null,
     "priceNote": "",
     "badge": "New arrival",
     "description": "Decorated plate hand-painted with the bride's and groom's hands, finished with stone borders.",
+    "description_te": "వధూవరుల చేతుల బొమ్మతో చేతితో పెయింట్ చేసి, రాళ్ల అంచులతో అలంకరించిన పళ్లెం.",
     "occasion": [
       "wedding"
     ],
@@ -291,12 +313,14 @@
   {
     "id": "plate_rangoli",
     "title": "Rangoli Design Decorated Plate",
+    "title_te": "ముగ్గు డిజైన్ అలంకరణ పళ్లెం",
     "category": "thalis",
     "categoryName": "Aarti Thalis & Platters",
     "price": null,
     "priceNote": "",
     "badge": "New arrival",
     "description": "Yellow decorated plate with a rangoli centre and green and gold stone borders.",
+    "description_te": "మధ్యలో ముగ్గు డిజైన్, ఆకుపచ్చ-బంగారు రాళ్ల అంచులతో పసుపు రంగు అలంకరణ పళ్లెం.",
     "occasion": [
       "wedding",
       "pooja"
@@ -313,12 +337,14 @@
   {
     "id": "lotus_baskets",
     "title": "Lotus Petal Gampa (Baskets)",
+    "title_te": "తామర రేకుల గంపలు",
     "category": "boxes",
     "categoryName": "Trousseau & Gift Boxes",
     "price": null,
     "priceNote": "",
     "badge": "Sale & rent",
     "description": "Lotus-shaped gampa with petal edges and brocade finish, in three colour combinations. For sale, and also available on rent.",
+    "description_te": "రేకుల అంచులు, బ్రొకేడ్ ఫినిష్‌తో తామర ఆకారపు గంపలు, మూడు రంగుల కలయికల్లో. అమ్మకానికి, అద్దెకు కూడా లభిస్తాయి.",
     "occasion": [
       "wedding"
     ],
@@ -343,56 +369,16 @@
     "rental": true
   },
   {
-    "id": "petal_trays",
-    "title": "Petal-Edge Gift Trays (Yellow & Pink)",
-    "category": "boxes",
-    "categoryName": "Trousseau & Gift Boxes",
-    "price": null,
-    "priceNote": "",
-    "badge": "New arrival",
-    "description": "Petal-edged gift trays in yellow and pink.",
-    "occasion": [
-      "wedding"
-    ],
-    "images": [
-      {
-        "color": "As shown",
-        "url": "assets/products/petal_trays.jpg",
-        "thumb": "#D4AF37"
-      }
-    ],
-    "inStock": true
-  },
-  {
-    "id": "telugu_cloths",
-    "title": "Printed Telugu Wedding Cloths",
-    "category": "accessories",
-    "categoryName": "Bridal Accessories",
-    "price": null,
-    "priceNote": "",
-    "badge": "New arrival",
-    "description": "Printed wedding cloths with Telugu lettering and traditional motifs.",
-    "occasion": [
-      "wedding"
-    ],
-    "images": [
-      {
-        "color": "As shown",
-        "url": "assets/products/telugu_cloths.jpg",
-        "thumb": "#D4AF37"
-      }
-    ],
-    "inStock": true
-  },
-  {
     "id": "bead_packets",
     "title": "Decorative Bead Packets",
+    "title_te": "అలంకరణ పూసల ప్యాకెట్లు",
     "category": "accessories",
     "categoryName": "Bridal Accessories",
     "price": null,
     "priceNote": "6 colours",
     "badge": "New arrival",
     "description": "Decorative bead packets for craft work, in six colours.",
+    "description_te": "క్రాఫ్ట్ పనికి అలంకరణ పూసల ప్యాకెట్లు, ఆరు రంగుల్లో.",
     "occasion": [
       "wedding"
     ],
@@ -406,56 +392,16 @@
     "inStock": true
   },
   {
-    "id": "pot_mw38vvac",
-    "title": "pot",
-    "category": "pots",
-    "categoryName": "Decorated Pots & Coconut Crafts",
-    "price": 100,
-    "priceNote": "each",
-    "badge": "New Arrival (₹100)",
-    "description": "pot",
-    "occasion": [
-      "wedding"
-    ],
-    "images": [
-      {
-        "color": "As shown",
-        "url": "assets/products/pot_mw38vvac.jpg",
-        "thumb": "#D4AF37"
-      }
-    ],
-    "inStock": true
-  },
-  {
-    "id": "pot_mw38qmny",
-    "title": "POT",
-    "category": "pots",
-    "categoryName": "Decorated Pots & Coconut Crafts",
-    "price": 90,
-    "priceNote": "each",
-    "badge": "New Arrival (₹90)",
-    "description": "pot for weddings",
-    "occasion": [
-      "wedding"
-    ],
-    "images": [
-      {
-        "color": "red",
-        "url": "assets/products/pot_mw38qmny.jpg",
-        "thumb": "#D4AF37"
-      }
-    ],
-    "inStock": true
-  },
-  {
     "id": "stone_tiragali_hand_grinder_mvoc2xtg",
     "title": "Stone Tiragali Hand Grinder",
+    "title_te": "రాతి తిరుగలి",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
     "price": 890,
     "priceNote": "per piece",
     "badge": "New Arrival (₹890)",
     "description": "Hand-carved stone grinder for traditional Pasupu Kotadam and wedding rituals.",
+    "description_te": "సాంప్రదాయ పసుపు కొట్టడం, పెళ్లి వేడుకల కోసం చేతితో చెక్కిన రాతి తిరుగలి.",
     "occasion": [
       "Wedding",
       "Haldi Rituals"
@@ -463,7 +409,7 @@
     "images": [
       {
         "color": "Natural Grey Stone",
-        "url": "assets/products/stone_tiragali_hand_grinder_mvoc2xtg.jpg",
+        "url": "assets/products/clean_stone_tiragali_hand_grin_0.jpg",
         "thumb": "#D4AF37"
       }
     ],
@@ -472,12 +418,14 @@
   {
     "id": "kudakalu",
     "title": "Designer Kobbari Kudakalu (Ceremonial Coconut Haldi-Kumkum Bowls)",
+    "title_te": "డిజైనర్ కొబ్బరి కుడకలు (పసుపు-కుంకుమ భరిణెలు)",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": 250,
     "priceNote": "per pair",
     "badge": "Custom Colors (₹250)",
     "description": "Handcrafted dried coconut halves (Kudakalu) decorated with rich silk fabrics, lustrous concentric pearl rings, and golden zardozi flowers. Essential for Pellikuthuru, Varalakshmi Pooja, and Haldi ceremonies.",
+    "description_te": "పట్టు వస్త్రం, మెరిసే ముత్యాల వలయాలు, బంగారు జర్దోసి పువ్వులతో అలంకరించిన ఎండు కొబ్బరి కుడకలు. పెళ్లికూతురు, వరలక్ష్మీ పూజ, పసుపు వేడుకలకు తప్పనిసరి.",
     "occasion": [
       "Wedding",
       "Pellikuthuru",
@@ -487,22 +435,22 @@
     "images": [
       {
         "color": "Royal Blue & Gold",
-        "url": "assets/products/item_31.jpeg",
+        "url": "assets/products/clean_kudakalu_0.jpg",
         "thumb": "#1E3A8A"
       },
       {
         "color": "Auspicious Crimson Red",
-        "url": "assets/products/item_33.jpeg",
+        "url": "assets/products/clean_kudakalu_1.jpg",
         "thumb": "#991B1B"
       },
       {
         "color": "Emerald Leaf Green",
-        "url": "assets/products/item_34.jpeg",
+        "url": "assets/products/clean_kudakalu_2.jpg",
         "thumb": "#065F46"
       },
       {
         "color": "Magenta Raw Silk",
-        "url": "assets/products/item_35.jpeg",
+        "url": "assets/products/clean_kudakalu_3.jpg",
         "thumb": "#9D174D"
       }
     ],
@@ -511,12 +459,14 @@
   {
     "id": "kalash_pots",
     "title": "Decorated Pellikuthuru & Kalash Ritual Pots (Set with Coconuts)",
+    "title_te": "అలంకరించిన పెళ్లికూతురు & కలశం కుండలు (కొబ్బరికాయలతో సెట్)",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": 350,
     "priceNote": "per set",
     "badge": "Best Seller (₹350)",
     "description": "Hand-painted traditional earthen pots adorned with sparkling kundan stones, mirror work, and auspicious lace borders. Includes matching decorated coconut toppers.",
+    "description_te": "మెరిసే కుందన్ రాళ్లు, అద్దాల పని, లేస్ అంచులతో చేతితో పెయింట్ చేసిన సాంప్రదాయ మట్టి కుండలు. జతగా అలంకరించిన కొబ్బరికాయలు కూడా ఉంటాయి.",
     "occasion": [
       "Wedding",
       "Pellikuthuru",
@@ -526,17 +476,17 @@
     "images": [
       {
         "color": "Royal Blue & Red",
-        "url": "assets/products/item_4.jpeg",
+        "url": "assets/products/clean_kalash_pots_0.jpg",
         "thumb": "#1E40AF"
       },
       {
         "color": "Rani Pink & Sky Blue",
-        "url": "assets/products/item_6.jpeg",
+        "url": "assets/products/clean_kalash_pots_1.jpg",
         "thumb": "#BE185D"
       },
       {
         "color": "Emerald Green & Maroon",
-        "url": "assets/products/item_7.jpeg",
+        "url": "assets/products/clean_kalash_pots_2.jpg",
         "thumb": "#047857"
       }
     ],
@@ -545,12 +495,14 @@
   {
     "id": "floral_set",
     "title": "Haldi & Mehendi Sunflower Floral Jewellery Bridal Set",
+    "title_te": "పసుపు & మెహందీ పొద్దుతిరుగుడు పూల ఆభరణాల పెళ్లికూతురు సెట్",
     "category": "floral",
     "categoryName": "Floral & Mehendi Jewellery",
     "price": 350,
     "priceNote": "complete bridal set",
     "badge": "Special Price (₹350)",
     "description": "Complete handcrafted bridal floral jewellery set in turmeric yellow & crimson maroon flowers. Includes Pearl Haar Necklace, Maang Tikka, Floral Earrings, and Haathphool Bangles with pearl drops.",
+    "description_te": "పసుపు, మెరూన్ రంగు పూలతో చేతితో చేసిన పూల ఆభరణాల పూర్తి సెట్. ముత్యాల హారం, పాపిట బిళ్ల, పూల చెవిపోగులు, ముత్యాల జాలర్లతో చేతి గాజులు ఉంటాయి.",
     "occasion": [
       "Haldi",
       "Mehendi",
@@ -559,7 +511,7 @@
     "images": [
       {
         "color": "Turmeric Yellow & Maroon",
-        "url": "assets/products/item_3.jpeg",
+        "url": "assets/products/clean_floral_set_0.jpg",
         "thumb": "#EAB308"
       }
     ],
@@ -568,12 +520,14 @@
   {
     "id": "hair_veni_pollen",
     "title": "Handmade Floral Pollen Bridal Hair Juda Veni / Brooch",
+    "title_te": "చేతితో చేసిన పూల జడ వేణి / బ్రూచ్",
     "category": "garlands",
     "categoryName": "Varmalas & Hair Gajras",
     "price": 150,
     "priceNote": "each",
     "badge": "Hair Accessory (₹150)",
     "description": "Intricate metallic pollen bud bridal hair accessory with green leaf base. Beautifully accents bridal hair braids, traditional french rolls, and dance hair buns.",
+    "description_te": "ఆకుపచ్చ ఆకుల బేస్‌తో మెటాలిక్ మొగ్గల జడ అలంకరణ. జడలు, కొప్పులు, నృత్యపు కొప్పులకు అందంగా ఉంటుంది.",
     "occasion": [
       "Wedding",
       "Reception",
@@ -583,12 +537,12 @@
     "images": [
       {
         "color": "Shimmering Gold",
-        "url": "assets/products/item_19.jpeg",
+        "url": "assets/products/clean_hair_veni_pollen_0.jpg",
         "thumb": "#D4AF37"
       },
       {
         "color": "Crimson Red",
-        "url": "assets/products/item_21.jpeg",
+        "url": "assets/products/clean_hair_veni_pollen_1.jpg",
         "thumb": "#B91C1C"
       }
     ],
@@ -597,12 +551,14 @@
   {
     "id": "rose_gajra_pack",
     "title": "Velvet Rose & Jasmine Bridal Hair Gajra Set (Pack of 6)",
+    "title_te": "వెల్వెట్ గులాబీ & మల్లెల జడ గజ్రా సెట్ (6 ప్యాక్)",
     "category": "garlands",
     "categoryName": "Varmalas & Hair Gajras",
     "price": 300,
     "priceNote": "pack of 6 (₹50 each)",
     "badge": "Pack of 6 (₹300)",
     "description": "Assorted vibrant magenta, pastel pink, and red velvet rose floral hair bun rings with white jasmine buds. Soft, reusable, and non-wilting.",
+    "description_te": "మెజెంటా, లేత గులాబీ, ఎరుపు వెల్వెట్ గులాబీలు, తెల్లని మల్లె మొగ్గలతో కొప్పు ఉంగరాలు. మెత్తగా ఉంటాయి, మళ్లీ వాడుకోవచ్చు, వాడిపోవు.",
     "occasion": [
       "Haldi",
       "Mehendi",
@@ -612,7 +568,7 @@
     "images": [
       {
         "color": "Assorted Rose Colors",
-        "url": "assets/products/item_20.jpeg",
+        "url": "assets/products/clean_rose_gajra_pack_0.jpg",
         "thumb": "#E11D48"
       }
     ],
@@ -621,12 +577,14 @@
   {
     "id": "varmala_satin_pairs",
     "title": "Royal Satin Ribbon Varmala & Wedding Garland Pair",
+    "title_te": "శాటిన్ రిబ్బన్ వరమాల & పెళ్లి దండల జంట",
     "category": "garlands",
     "categoryName": "Varmalas & Hair Gajras",
     "price": 850,
     "priceNote": "per pair (2 garlands)",
     "badge": "Wedding Pair",
     "description": "Handcrafted lightweight satin ribbon flower garlands with golden zari balls and pearl accents. Feather-light for bride and groom during reception and wedding rituals.",
+    "description_te": "బంగారు జరీ బంతులు, ముత్యాలతో చేతితో చేసిన శాటిన్ రిబ్బన్ పూల దండలు. రిసెప్షన్, పెళ్లి వేడుకల్లో వధూవరులకు చాలా తేలికగా ఉంటాయి.",
     "occasion": [
       "Wedding",
       "Reception",
@@ -636,12 +594,12 @@
     "images": [
       {
         "color": "Sunset Orange & Magenta Pair (₹850)",
-        "url": "assets/products/item_23.jpeg",
+        "url": "assets/products/clean_varmala_satin_pairs_0.jpg",
         "thumb": "#EA580C"
       },
       {
         "color": "Bridal Magenta Pink & Gold Pair (₹790)",
-        "url": "assets/products/item_24.jpeg",
+        "url": "assets/products/clean_varmala_satin_pairs_1.jpg",
         "thumb": "#DB2777"
       }
     ],
@@ -650,12 +608,14 @@
   {
     "id": "royal_brass_thali",
     "title": "Royal Gold Kundan & Pearl Aarti Thali & Kalash Set",
+    "title_te": "బంగారు కుందన్ & ముత్యాల హారతి పళ్లెం & కలశం సెట్",
     "category": "thalis",
     "categoryName": "Designer Thalis & Platters",
     "price": 1250,
     "priceNote": "complete thali & kalash",
     "badge": "Royal Brass",
     "description": "Luxury polished brass ceremonial thali adorned with multi-tier pearl beads, sparkling kundan stones, and matching designer brass Kalash lota. Ideal for Welcome Aarti and Ring Ceremony.",
+    "description_te": "పలు వరుసల ముత్యాలు, మెరిసే కుందన్ రాళ్లతో అలంకరించిన మెరుగుపెట్టిన ఇత్తడి హారతి పళ్లెం, జతగా ఇత్తడి కలశం చెంబు. స్వాగత హారతికి, ఉంగరాల వేడుకకు అనువైనది.",
     "occasion": [
       "Wedding",
       "Engagement",
@@ -664,7 +624,7 @@
     "images": [
       {
         "color": "Royal Brass & Pearls",
-        "url": "assets/products/item_8.jpeg",
+        "url": "assets/products/clean_royal_brass_thali_0.jpg",
         "thumb": "#D4AF37"
       }
     ],
@@ -673,12 +633,14 @@
   {
     "id": "brass_kalash_kudaka_platter",
     "title": "Embossed Brass Kalash with Pearl Kundan & Kudaka Platter",
+    "title_te": "ముత్యాల కుందన్ ఇత్తడి కలశం & కుడకల పళ్లెం",
     "category": "thalis",
     "categoryName": "Designer Thalis & Platters",
     "price": 1400,
     "priceNote": "complete 4-piece set",
     "badge": "Heritage Brass",
     "description": "Heavy golden brass Kalash pot paired with two handcrafted hand-painted & pearl studded half-coconut (Kudaka) Haldi-Kumkum containers on a matching royal brass platter.",
+    "description_te": "బరువైన బంగారు రంగు ఇత్తడి కలశం, చేతితో పెయింట్ చేసి ముత్యాలు పొదిగిన రెండు కొబ్బరి కుడకల పసుపు-కుంకుమ భరిణెలతో, జతగా ఇత్తడి పళ్లెంపై.",
     "occasion": [
       "Wedding",
       "Housewarming",
@@ -687,7 +649,7 @@
     "images": [
       {
         "color": "Gold & Royal Blue Kudakalu",
-        "url": "assets/products/item_10.jpeg",
+        "url": "assets/products/clean_brass_kalash_kudaka_plat_0.jpg",
         "thumb": "#CA8A04"
       }
     ],
@@ -696,12 +658,14 @@
   {
     "id": "heart_saree_platter",
     "title": "Heart-Shaped Designer Wedding Saree & Trousseau Platter",
+    "title_te": "హృదయాకారపు పెళ్లి చీర & సారె పళ్లెం",
     "category": "thalis",
     "categoryName": "Designer Thalis & Platters",
     "price": 650,
     "priceNote": "per platter",
     "badge": "Bridal Trousseau",
     "description": "Heart-shaped luxury golden textured platter lined with red raw silk piping and floral crystal brooch for bridal saree, wedding jewellery, and gift display.",
+    "description_te": "ఎరుపు పట్టు అంచు, పూల క్రిస్టల్ బ్రూచ్‌తో హృదయాకారపు బంగారు రంగు పళ్లెం. పెళ్లి చీర, నగలు, కానుకలు పెట్టడానికి.",
     "occasion": [
       "Wedding",
       "Engagement",
@@ -710,7 +674,7 @@
     "images": [
       {
         "color": "Gold & Crimson Red",
-        "url": "assets/products/item_11.jpeg",
+        "url": "assets/products/clean_heart_saree_platter_0.jpg",
         "thumb": "#DC2626"
       }
     ],
@@ -719,12 +683,14 @@
   {
     "id": "bamboo_aarti_tray",
     "title": "Traditional Handcrafted Bamboo Aarti Platter",
+    "title_te": "సాంప్రదాయ వెదురు హారతి పళ్లెం",
     "category": "thalis",
     "categoryName": "Designer Thalis & Platters",
     "price": 450,
     "priceNote": "per platter",
     "badge": "Eco-Friendly",
     "description": "Intricately hand-woven traditional bamboo ceremonial platter with golden metallic foil base and auspicious green decorative lace border. Perfect for Pellikuthuru and Seemantham rituals.",
+    "description_te": "బంగారు రంగు ఫాయిల్ అడుగు, ఆకుపచ్చ లేస్ అంచుతో చేతితో అల్లిన సాంప్రదాయ వెదురు పళ్లెం. పెళ్లికూతురు, సీమంతం వేడుకలకు అనువైనది.",
     "occasion": [
       "Wedding",
       "Pooja",
@@ -733,7 +699,7 @@
     "images": [
       {
         "color": "Natural Bamboo & Gold",
-        "url": "assets/products/item_1.jpeg",
+        "url": "assets/products/clean_bamboo_aarti_tray_0.jpg",
         "thumb": "#B45309"
       }
     ],
@@ -742,12 +708,14 @@
   {
     "id": "silver_chowki",
     "title": "Royal Embossed Silver Foil Wedding Chowki (Pooja Peeta)",
+    "title_te": "వెండి ఫాయిల్ పెళ్లి పీట (పూజ పీట)",
     "category": "chowki",
     "categoryName": "Royal Wedding Chowki & Peeta",
     "price": 200,
     "priceNote": "per stool",
     "badge": "Best Value (₹200)",
     "description": "Traditional square wooden stool wrapped with intricate embossed floral silver metal foil. Used for Pooja rituals, Ganapathi puja, and ceremonial bridal seating.",
+    "description_te": "పూల డిజైన్ ఉబ్బెత్తు వెండి ఫాయిల్‌తో చుట్టిన చతురస్రాకార చెక్క పీట. పూజలు, గణపతి పూజ, పెళ్లికూతురు కూర్చోవడానికి.",
     "occasion": [
       "Pooja",
       "Wedding",
@@ -756,12 +724,12 @@
     "images": [
       {
         "color": "Silver Foil (Top & Side Views)",
-        "url": "assets/products/item_15.jpeg",
+        "url": "assets/products/clean_silver_chowki_0.jpg",
         "thumb": "#9CA3AF"
       },
       {
         "color": "Side Profile & Legs",
-        "url": "assets/products/item_13.jpeg",
+        "url": "assets/products/clean_silver_chowki_1.jpg",
         "thumb": "#D1D5DB"
       }
     ],
@@ -770,12 +738,14 @@
   {
     "id": "peacock_chowki",
     "title": "Royal Peacock Embossed Wedding Chowki (Pelli Peeta)",
+    "title_te": "నెమలి డిజైన్ పెళ్లి పీట",
     "category": "chowki",
     "categoryName": "Royal Wedding Chowki & Peeta",
     "price": 1100,
     "priceNote": "per stool",
     "badge": "Hand Embossed",
     "description": "Magnificent ceremonial wooden stool featuring golden meenakari foil work with vibrant emerald and ruby colored peacock medallion. Used for Pelli Peeta rituals and Ganapathi Pooja.",
+    "description_te": "బంగారు మీనాకారి ఫాయిల్ పని, పచ్చ-కెంపు రంగుల నెమలి బొమ్మతో అందమైన చెక్క పీట. పెళ్లి పీట, గణపతి పూజకు.",
     "occasion": [
       "Wedding",
       "Pooja",
@@ -784,30 +754,8 @@
     "images": [
       {
         "color": "Golden Peacock Meenakari",
-        "url": "assets/products/item_16.jpeg",
+        "url": "assets/products/clean_peacock_chowki_0.jpg",
         "thumb": "#D97706"
-      }
-    ],
-    "inStock": true
-  },
-  {
-    "id": "stone_rolu",
-    "title": "Traditional Stone Grinder (Rolu) for Wedding Turmeric Rituals",
-    "category": "accessories",
-    "categoryName": "Bridal Accessories & Silver",
-    "price": 850,
-    "priceNote": "sacred stone set",
-    "badge": "Pasupu Kotadam",
-    "description": "Sacred hand-carved stone mortar grinder (Rolu / Gandham Rallu) used for traditional wedding Haldi / Pasupu Kotadam ceremonies.",
-    "occasion": [
-      "Wedding",
-      "Haldi Rituals"
-    ],
-    "images": [
-      {
-        "color": "Natural Grey Granite Stone",
-        "url": "assets/products/item_27.jpeg",
-        "thumb": "#6B7280"
       }
     ],
     "inStock": true
@@ -815,19 +763,21 @@
   {
     "id": "telugu_adda_thera",
     "title": "Subhamasthu Telugu Wedding Terasila (Adda Thera)",
+    "title_te": "శుభమస్తు తెలుగు పెళ్లి అడ్డ తెర (తెరసెల్ల)",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
     "price": 490,
     "priceNote": "per piece",
     "badge": "Sacred Ritual",
-    "description": "Traditional printed silk-satin wedding partition cloth (Adda Thera / Terasila) inscribed with 'à°¶à±à°­à°®à°¸à±à°¤à±' and auspicious temple floral borders held before Jeelakarra Bellam.",
+    "description": "Traditional printed silk-satin wedding partition cloth (Adda Thera / Terasila) inscribed with 'శుభమస్తు' (Subhamasthu) and auspicious temple floral borders, held before Jeelakarra Bellam.",
+    "description_te": "‘శుభమస్తు’ అని ముద్రించిన, గుడి పూల అంచులతో సాంప్రదాయ పట్టు-శాటిన్ అడ్డ తెర. జీలకర్ర బెల్లం ముందు పట్టుకుంటారు.",
     "occasion": [
       "Wedding"
     ],
     "images": [
       {
         "color": "Traditional Cream & Red",
-        "url": "assets/products/item_14.jpeg",
+        "url": "assets/products/telugu_cloths.jpg",
         "thumb": "#FEF08A"
       }
     ],
@@ -836,12 +786,14 @@
   {
     "id": "silver_payal_set",
     "title": "Rangoli Traditional Silver-Tone Payal (Anklet Collection - 4 Pairs)",
+    "title_te": "ముగ్గు డిజైన్ వెండి రంగు పట్టీలు (4 జతలు)",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
     "price": 320,
     "priceNote": "card of 4 pairs",
     "badge": "Silver Finish (4 Pairs)",
     "description": "Card of 4 distinct handcrafted German silver / white metal ankle chains (Payal / Kolusu) with colorful meenakari bead accents and sweet chiming bells (Ghungroo).",
+    "description_te": "రంగు మీనాకారి పూసలు, చిరుగజ్జెలతో చేతితో చేసిన జర్మన్ సిల్వర్ పట్టీలు. ఒక కార్డుపై 4 రకాల జతలు.",
     "occasion": [
       "Wedding",
       "Festivals",
@@ -850,7 +802,7 @@
     "images": [
       {
         "color": "Silver with Multicolor Beads",
-        "url": "assets/products/item_28.jpeg",
+        "url": "assets/products/clean_silver_payal_set_0.jpg",
         "thumb": "#E5E7EB"
       }
     ],
@@ -859,12 +811,14 @@
   {
     "id": "betel_nut_cutter",
     "title": "Heritage Chrome Traditional Betel Nut Cutter (Sarota)",
+    "title_te": "సాంప్రదాయ వక్క కత్తెర (అడకత్తెర)",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
     "price": 320,
     "priceNote": "per piece",
     "badge": "Ritual Essential",
     "description": "Polished heavy-duty traditional steel/brass finish betel nut cutter (Sarota/Kathi) required for traditional Hindu and South Indian wedding ritual ceremonies.",
+    "description_te": "పెళ్లి వేడుకల్లో అవసరమైన, మెరుగుపెట్టిన బలమైన సాంప్రదాయ వక్క కత్తెర.",
     "occasion": [
       "Wedding",
       "Rituals"
@@ -872,7 +826,7 @@
     "images": [
       {
         "color": "Chrome Silver Finish",
-        "url": "assets/products/item_2.jpeg",
+        "url": "assets/products/clean_betel_nut_cutter_0.jpg",
         "thumb": "#9CA3AF"
       }
     ],
@@ -881,12 +835,14 @@
   {
     "id": "kundan_rakhi_boxes",
     "title": "Kundan & American Diamond Wedding Rakhi / Bracelet Gift Sets",
+    "title_te": "కుందన్ & అమెరికన్ డైమండ్ బ్రేస్‌లెట్ కానుక సెట్లు",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
     "price": 450,
     "priceNote": "box of 8 bracelets",
     "badge": "Box of 8 (P.V.S.)",
     "description": "Luxury gold-plated chain bracelets with sparkling kundan and american diamond centrepieces presented in individual velvet cases. Perfect wedding return gifts.",
+    "description_te": "మెరిసే కుందన్, అమెరికన్ డైమండ్ మధ్య భాగంతో బంగారు పూత చైన్ బ్రేస్‌లెట్లు, ఒక్కొక్కటి వెల్వెట్ పెట్టెలో. పెళ్లి రిటర్న్ గిఫ్ట్‌లకు సరైనవి.",
     "occasion": [
       "Wedding",
       "Raksha Bandhan",
@@ -895,12 +851,12 @@
     "images": [
       {
         "color": "Kundan Gold Plated (Box of 8)",
-        "url": "assets/products/item_29.jpeg",
+        "url": "assets/products/clean_kundan_rakhi_boxes_0.jpg",
         "thumb": "#F59E0B"
       },
       {
         "color": "American Diamond & Ruby (Box of 8)",
-        "url": "assets/products/item_32.jpeg",
+        "url": "assets/products/clean_kundan_rakhi_boxes_1.jpg",
         "thumb": "#BE123C"
       }
     ],
@@ -909,12 +865,14 @@
   {
     "id": "kumkum_boxes_pack",
     "title": "Kundan & Pearl Embellished Kumkum Boxes (Pack of 12)",
+    "title_te": "కుందన్ & ముత్యాల కుంకుమ భరిణెలు (12 ప్యాక్)",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
     "price": 600,
     "priceNote": "pack of 12 pieces",
     "badge": "Return Gifts (12 Pcs)",
     "description": "Bulk pack of 12 miniature brass Kumkum / Sindoor / Haldi boxes studded with colorful kundan stones and pearl rings. Ideal wedding return gift for guests.",
+    "description_te": "రంగు కుందన్ రాళ్లు, ముత్యాల వలయాలు పొదిగిన 12 చిన్న ఇత్తడి కుంకుమ / సింధూరం / పసుపు భరిణెలు. అతిథులకు పెళ్లి రిటర్న్ గిఫ్ట్‌గా అనువైనవి.",
     "occasion": [
       "Wedding",
       "Varalakshmi Vratham",
@@ -924,7 +882,7 @@
     "images": [
       {
         "color": "Multicolor Kundan Brass",
-        "url": "assets/products/item_30.jpeg",
+        "url": "assets/products/clean_kumkum_boxes_pack_0.jpg",
         "thumb": "#D97706"
       }
     ],
@@ -933,12 +891,14 @@
   {
     "id": "bridal_chunri_veil",
     "title": "Rani Pink Net Bridal Chunri / Veil with Gold Zari Scallop Border",
+    "title_te": "బంగారు జరీ అంచుతో రాణీ పింక్ నెట్ పెళ్లికూతురు చున్నీ",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
     "price": 450,
     "priceNote": "per chunri",
     "badge": "Gold Zari",
     "description": "Graceful hot pink soft net dupatta / chunri decorated with gold foil butties and intricate scalloped metallic lace. Used for Mata ki Chowki, Bridal Chadar, or Phoolon ki Chadar.",
+    "description_te": "బంగారు ఫాయిల్ బుటీలు, అలల అంచు మెటాలిక్ లేస్‌తో అలంకరించిన మెత్తని గులాబీ నెట్ చున్నీ. పెళ్లికూతురు ముసుగుగా, పూల చాదర్‌గా వాడతారు.",
     "occasion": [
       "Wedding",
       "Navratri",
@@ -947,7 +907,7 @@
     "images": [
       {
         "color": "Rani Pink & Gold Scallop",
-        "url": "assets/products/item_17.jpeg",
+        "url": "assets/products/clean_bridal_chunri_veil_0.jpg",
         "thumb": "#BE185D"
       }
     ],
@@ -956,12 +916,14 @@
   {
     "id": "trousseau_boxes_stacked",
     "title": "Banarasi Brocade & Woven Bamboo Wedding Trousseau Boxes",
+    "title_te": "బనారసి బ్రొకేడ్ & వెదురు పెళ్లి సారె పెట్టెలు",
     "category": "boxes",
     "categoryName": "Trousseau & Gift Boxes",
     "price": 490,
     "priceNote": "starting price",
     "badge": "Royal Trousseau",
     "description": "Natural hand-woven bamboo boxes paired with gold-butta red banarasi brocade shagun gift boxes with silk fringe tassels and gota patti borders.",
+    "description_te": "చేతితో అల్లిన వెదురు పెట్టెలు, బంగారు బుటా ఎరుపు బనారసి బ్రొకేడ్ కానుక పెట్టెలు, పట్టు కుచ్చులు, గోటా అంచులతో.",
     "occasion": [
       "Wedding",
       "Trousseau",
@@ -970,12 +932,12 @@
     "images": [
       {
         "color": "Red Brocade & Bamboo Basket",
-        "url": "assets/products/item_22.jpeg",
+        "url": "assets/products/clean_trousseau_boxes_stacked_0.jpg",
         "thumb": "#DC2626"
       },
       {
         "color": "3-Tier Stacked Banarasi Silk Boxes (₹990)",
-        "url": "assets/products/item_26.jpeg",
+        "url": "assets/products/clean_trousseau_boxes_stacked_1.jpg",
         "thumb": "#047857"
       }
     ],
@@ -984,12 +946,14 @@
   {
     "id": "shagun_net_basket",
     "title": "Festive Shagun Net Gift Packing & Fruit Baskets",
+    "title_te": "కానుకల నెట్ బుట్టలు & పండ్ల బుట్టలు",
     "category": "boxes",
     "categoryName": "Trousseau & Gift Boxes",
     "price": 280,
     "priceNote": "per basket",
     "badge": "Gift Special",
     "description": "Carved lattice platter enclosed with drawstring sheer red organza veil. Perfect for dry fruit gifting, saree presentation, and wedding shagun hampers.",
+    "description_te": "తాడుతో కట్టే ఎరుపు ఆర్గాంజా ముసుగుతో అల్లిక పళ్లెం. డ్రై ఫ్రూట్స్ కానుకలు, చీర సమర్పణ, పెళ్లి కానుక బుట్టలకు సరైనవి.",
     "occasion": [
       "Wedding",
       "Festivals",
@@ -998,12 +962,12 @@
     "images": [
       {
         "color": "Red Organza Drawstring Platter",
-        "url": "assets/products/item_9.jpeg",
+        "url": "assets/products/clean_shagun_net_basket_0.jpg",
         "thumb": "#EF4444"
       },
       {
         "color": "Yellow & Pink Lotus Fruit Baskets",
-        "url": "assets/products/item_12.jpeg",
+        "url": "assets/products/petal_trays.jpg",
         "thumb": "#FACC15"
       }
     ],
