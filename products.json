@@ -4,8 +4,8 @@
     "title": "Painted Wooden Rolu with Rokali Sticks",
     "category": "rental",
     "categoryName": "For rent",
-    "price": null,
-    "priceNote": "rolu + 2 sticks",
+    "price": 300,
+    "priceNote": "per day",
     "badge": "For rent",
     "description": "Brown wooden rolu painted with white kolam designs, with two long rokali sticks. Available on rent for the pasupu (turmeric) ritual.",
     "occasion": [
@@ -20,15 +20,16 @@
       }
     ],
     "inStock": true,
-    "rental": true
+    "rental": true,
+    "deposit": 3000
   },
   {
     "id": "rent_tirugali",
     "title": "Yellow Painted Tirugali (Hand Grinder)",
     "category": "rental",
     "categoryName": "For rent",
-    "price": null,
-    "priceNote": "",
+    "price": 100,
+    "priceNote": "per day",
     "badge": "For rent",
     "description": "Bright yellow painted tirugali with a handle, for the wedding ritual. Available on rent.",
     "occasion": [
@@ -43,17 +44,18 @@
       }
     ],
     "inStock": true,
-    "rental": true
+    "rental": true,
+    "deposit": 1500
   },
   {
     "id": "rent_yellow_bowl",
-    "title": "Hand-Painted Yellow Ritual Bowl",
+    "title": "Hand-Painted Yellow Kundana",
     "category": "rental",
     "categoryName": "For rent",
-    "price": null,
-    "priceNote": "",
+    "price": 100,
+    "priceNote": "per day",
     "badge": "For rent",
-    "description": "Large yellow bowl hand-painted with red flowers and green vines. Available on rent.",
+    "description": "Large yellow kundana hand-painted with red flowers and green vines. Available on rent.",
     "occasion": [
       "wedding",
       "haldi"
@@ -66,7 +68,8 @@
       }
     ],
     "inStock": true,
-    "rental": true
+    "rental": true,
+    "deposit": 600
   },
   {
     "id": "rent_gold_pearl_set",
@@ -104,8 +107,8 @@
     "title": "Gold Pot with Namam Stone-Work",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
-    "price": null,
-    "priceNote": "",
+    "price": 1000,
+    "priceNote": "each",
     "badge": "New arrival",
     "description": "Gold-painted pot with a stone-studded namam design and silver bead borders.",
     "occasion": [
@@ -128,8 +131,8 @@
     "title": "Gold Pot with Red & Green Bead Circles",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
-    "price": null,
-    "priceNote": "",
+    "price": 800,
+    "priceNote": "each",
     "badge": "New arrival",
     "description": "Gold pot with a red rim, finished with red and green bead circles and green stones.",
     "occasion": [
@@ -156,8 +159,8 @@
     "title": "Pink Pot with Gold Vine Stone-Work",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
-    "price": null,
-    "priceNote": "",
+    "price": 750,
+    "priceNote": "each",
     "badge": "New arrival",
     "description": "Bright pink pot with a gold vine pattern, stone flowers and silver bead borders.",
     "occasion": [
@@ -179,8 +182,8 @@
     "title": "Yellow & Green Mirror-Work Pot",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
-    "price": null,
-    "priceNote": "",
+    "price": 800,
+    "priceNote": "each",
     "badge": "New arrival",
     "description": "Yellow and red pot with green mirror-work panels, pearls and red stones.",
     "occasion": [
@@ -208,8 +211,8 @@
     "title": "Red & Gold Pearl Pot with Green Stones",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
-    "price": null,
-    "priceNote": "",
+    "price": 900,
+    "priceNote": "each",
     "badge": "New arrival",
     "description": "Red and gold pot with a pearl-lined neck, green leaf stones and bead scroll work.",
     "occasion": [
@@ -231,8 +234,8 @@
     "title": "Decorated Coconut Pairs (Kobbari Kudakalu): New Designs",
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
-    "price": null,
-    "priceNote": "per pair",
+    "price": 250,
+    "priceNote": "per pair, by design",
     "badge": "New arrival",
     "description": "Decorated coconut pairs in four new designs. Pick a design to see it.",
     "occasion": [
@@ -261,7 +264,8 @@
         "thumb": "#2E8B3A"
       }
     ],
-    "inStock": true
+    "inStock": true,
+    "priceMax": 600
   },
   {
     "id": "plate_kanyadanam",
@@ -308,13 +312,13 @@
   },
   {
     "id": "lotus_baskets",
-    "title": "Lotus Petal Baskets",
+    "title": "Lotus Petal Gampa (Baskets)",
     "category": "boxes",
     "categoryName": "Trousseau & Gift Boxes",
     "price": null,
     "priceNote": "",
-    "badge": "New arrival",
-    "description": "Lotus-shaped baskets with petal edges and brocade finish, in three colour combinations.",
+    "badge": "Sale & rent",
+    "description": "Lotus-shaped gampa with petal edges and brocade finish, in three colour combinations. For sale, and also available on rent.",
     "occasion": [
       "wedding"
     ],
@@ -335,7 +339,8 @@
         "thumb": "#C0392B"
       }
     ],
-    "inStock": true
+    "inStock": true,
+    "rental": true
   },
   {
     "id": "petal_trays",

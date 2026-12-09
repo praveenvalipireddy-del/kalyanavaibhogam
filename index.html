@@ -144,6 +144,7 @@ h1, h2, h3 { margin: 0; }
 .skeleton { border-radius: 14px; background: linear-gradient(90deg, #F3E6CC 0%, #FAF0DC 50%, #F3E6CC 100%); background-size: 200% 100%; animation: shimmer 1.2s infinite; aspect-ratio: 4 / 5; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 
+.deposit { font-size: 13px; color: var(--ink-3); margin-top: -4px; }
 .price .ask { font-family: var(--serif); font-size: 17px; font-weight: 600; color: var(--green); }
 .card-tag.rent { background: var(--green); color: #fff; }
 .card-video { position: absolute; bottom: 12px; right: 12px; display: inline-flex; align-items: center; gap: 4px; background: rgba(42, 29, 20, .78); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; }
@@ -587,22 +588,46 @@ function colourOf(p) {
     return img.color || "As shown";
 }
 
+/* Pricing rules (all from products.json):
+   price            sale price, or rent per day for rental items; empty = price on request
+   priceMax         top of a price range (e.g. 250 to 600, by design)
+   deposit          refundable advance for rental items
+   category=rental  rent only;  rental:true on another category = for sale and on rent */
 function hasPrice(p) { return Number(p.price) > 0; }
-function isRental(p) { return p.rental === true || p.category === "rental"; }
+function hasRange(p) { return hasPrice(p) && Number(p.priceMax) > Number(p.price); }
+function isRental(p) { return p.category === "rental"; }
+function canRent(p) { return isRental(p) || p.rental === true; }
+function priceText(p) { return hasRange(p) ? money(p.price) + " – " + money(p.priceMax) : money(p.price); }
 
 function priceHTML(p) {
-    if (hasPrice(p)) return '<div class="price"><strong>' + money(p.price) + '</strong><span>' + esc(p.priceNote) + '</span></div>';
-    return '<div class="price"><span class="ask">' + (isRental(p) ? "Rent price on request" : "Price on request") + '</span>' +
-        (p.priceNote && !isRental(p) ? '<span>' + esc(p.priceNote) + '</span>' : "") + '</div>';
+    if (isRental(p)) {
+        if (!hasPrice(p)) return '<div class="price"><span class="ask">Rent price on request</span></div>';
+        return '<div class="price"><strong>' + money(p.price) + '</strong><span>' + esc(p.priceNote || "per day") + '</span></div>' +
+            (Number(p.deposit) > 0 ? '<div class="deposit">' + money(p.deposit) + ' refundable advance</div>' : "");
+    }
+    const also = canRent(p) ? '<div class="deposit">Also available on rent</div>' : "";
+    if (!hasPrice(p)) return '<div class="price"><span class="ask">Price on request</span>' +
+        (p.priceNote ? '<span>' + esc(p.priceNote) + '</span>' : "") + '</div>' + also;
+    return '<div class="price"><strong>' + priceText(p) + '</strong><span>' + esc(p.priceNote) + '</span></div>' + also;
 }
 
 function itemMessage(p) {
-    const price = hasPrice(p) ? money(p.price) + (p.priceNote ? " (" + p.priceNote + ")" : "") : "please share the price";
-    return "Namaste! I'd like to " + (isRental(p) ? "rent" : "order") + " this from " + STORE.name + ":\n\n" +
+    if (isRental(p)) {
+        const rent = hasPrice(p) ? money(p.price) + " " + (p.priceNote || "per day") : "please share the rent";
+        return "Namaste! I'd like to rent this from " + STORE.name + ":\n\n" +
+            "Item: " + p.title + "\n" +
+            "Rent: " + rent + "\n" +
+            (Number(p.deposit) > 0 ? "Advance: " + money(p.deposit) + " (refundable)\n" : "") +
+            "Dates I need it: \n\n" +
+            "Please confirm it is free on these dates.";
+    }
+    const price = !hasPrice(p) ? "please share the price"
+        : priceText(p) + (p.priceNote ? " (" + p.priceNote + ")" : "");
+    return "Namaste! I'd like to " + (canRent(p) ? "buy or rent" : "order") + " this from " + STORE.name + ":\n\n" +
         "Product: " + p.title + "\n" +
         "Colour / option: " + colourOf(p) + "\n" +
         "Price: " + price + "\n\n" +
-        (isRental(p) ? "Please share the rent, deposit and the dates it is free." : "Please confirm availability and delivery time.");
+        "Please confirm availability and delivery time.";
 }
 
 /* ---------- Cart (saved in this browser) ---------- */
@@ -648,16 +673,21 @@ function renderCart() {
         foot.hidden = true;
         return;
     }
+    // the total counts fixed sale prices only; rentals (per day + advance) and ranges are confirmed on WhatsApp
+    const fixed = (p) => !isRental(p) && hasPrice(p) && !hasRange(p);
     let total = 0;
     let unpriced = 0;
+    let rentals = 0;
     body.innerHTML = cart.map((c, i) => {
         const p = PRODUCTS.find((x) => x.id === c.id);
         if (!p) return "";
         const img = p.images.find((im) => im.color === c.color) || p.images[0] || {};
-        const sub = (Number(p.price) || 0) * c.qty;
+        const sub = fixed(p) ? Number(p.price) * c.qty : 0;
         total += sub;
-        if (!hasPrice(p)) unpriced += 1;
-        const each = hasPrice(p) ? money(p.price) + " each" : (isRental(p) ? "On rent · price on request" : "Price on request");
+        if (isRental(p)) rentals += 1; else if (!fixed(p)) unpriced += 1;
+        const each = isRental(p)
+            ? (hasPrice(p) ? money(p.price) + "/day" + (Number(p.deposit) > 0 ? " + " + money(p.deposit) + " advance" : "") : "On rent · price on request")
+            : fixed(p) ? money(p.price) + " each" : hasRange(p) ? priceText(p) + " by design" : "Price on request";
         return '<div class="line-item">' +
             '<img src="' + esc(img.url) + '" alt="">' +
             '<div><h3>' + esc(p.title) + '</h3>' +
@@ -666,17 +696,23 @@ function renderCart() {
             '<button type="button" data-qty="-1" data-i="' + i + '" aria-label="One less">−</button>' +
             '<span>' + c.qty + '</span>' +
             '<button type="button" data-qty="1" data-i="' + i + '" aria-label="One more">+</button></span>' +
-            '<strong>' + (hasPrice(p) ? money(sub) : "On request") + '</strong></div>' +
+            '<strong>' + (fixed(p) ? money(sub) : isRental(p) ? "On rent" : "To confirm") + '</strong></div>' +
             '<button type="button" class="link-btn" data-remove="' + i + '">Remove</button></div></div>';
     }).join("");
-    $("cartTotal").textContent = money(total) + (unpriced ? " +" : "");
-    $("cartNote").textContent = unpriced
-        ? (unpriced === 1 ? "1 item is" : unpriced + " items are") + " priced on WhatsApp. We confirm everything before you pay."
+    $("cartTotal").textContent = money(total) + (unpriced || rentals ? " +" : "");
+    const notes = [];
+    if (rentals) notes.push("Rent and refundable advance are confirmed on WhatsApp with your dates.");
+    if (unpriced) notes.push((unpriced === 1 ? "1 item is" : unpriced + " items are") + " priced on WhatsApp.");
+    $("cartNote").textContent = notes.length ? notes.join(" ") + " We confirm everything before you pay."
         : "We confirm availability, colours and delivery before you pay.";
+    const lineText = (p, c) => isRental(p)
+        ? (hasPrice(p) ? money(p.price) + "/day" + (Number(p.deposit) > 0 ? " + " + money(p.deposit) + " advance" : "") : "rent please")
+        : fixed(p) ? money(p.price * c.qty) : hasRange(p) ? priceText(p) + " by design" : "price please";
     const listText = lines.map((l, i) => (i + 1) + ". " + (isRental(l.p) ? "[RENT] " : "") + l.p.title + " [" + l.c.color + "] x" + l.c.qty + " = " +
-        (hasPrice(l.p) ? money(l.p.price * l.c.qty) : "price please")).join("\n");
+        lineText(l.p, l.c)).join("\n");
     $("cartSend").href = waLink("Namaste! I'd like to order these from " + STORE.name + ":\n\n" + listText + "\n\nEstimated total: " + money(total) +
-        (unpriced ? " + items to be priced" : "") + "\n\nPlease confirm availability and delivery dates.");
+        (unpriced || rentals ? " + items to confirm" : "") + (rentals ? "\nDates for rental items: " : "") +
+        "\n\nPlease confirm availability and delivery dates.");
     foot.hidden = false;
 }
 
@@ -684,7 +720,8 @@ function renderCart() {
 function filtered() {
     const q = state.search.trim().toLowerCase();
     const list = PRODUCTS.filter((p) => {
-        if (state.cat !== "all" && p.category !== state.cat) return false;
+        if (state.cat === "rental" && !canRent(p)) return false;
+        if (state.cat !== "all" && state.cat !== "rental" && p.category !== state.cat) return false;
         if (!q) return true;
         const hay = [p.title, p.description, p.categoryName, (p.occasion || []).join(" "), p.images.map((i) => i.color).join(" ")].join(" ").toLowerCase();
         return hay.includes(q);
@@ -702,7 +739,9 @@ function filtered() {
 
 function renderChips() {
     $("chips").innerHTML = CATEGORIES.map((c) => {
-        const n = c.id === "all" ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === c.id).length;
+        const n = c.id === "all" ? PRODUCTS.length
+            : c.id === "rental" ? PRODUCTS.filter(canRent).length
+            : PRODUCTS.filter((p) => p.category === c.id).length;
         if (c.id !== "all" && !n) return "";
         const on = state.cat === c.id;
         return '<button type="button" class="chip' + (on ? " active" : "") + '" data-cat="' + c.id + '" aria-pressed="' + on + '">' +
@@ -720,7 +759,7 @@ function cardHTML(p) {
     return '<article class="card" data-card="' + esc(p.id) + '">' +
         '<button type="button" class="card-media" data-open="' + esc(p.id) + '" aria-label="View ' + esc(p.title) + '">' +
         '<img src="' + esc(img.url) + '" alt="' + esc(p.title) + '" loading="lazy">' +
-        (p.badge ? '<span class="card-tag' + (isRental(p) ? " rent" : "") + '">' + esc(p.badge) + '</span>' : "") +
+        (p.badge ? '<span class="card-tag' + (canRent(p) ? " rent" : "") + '">' + esc(p.badge) + '</span>' : "") +
         (p.video ? '<span class="card-video" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Video</span>' : "") +
         '</button>' +
         '<div class="card-cat">' + esc(p.categoryName) + '</div>' +
@@ -741,7 +780,7 @@ function renderProducts() {
 }
 
 function renderRentals() {
-    const list = PRODUCTS.filter(isRental);
+    const list = PRODUCTS.filter(canRent);
     $("rent").hidden = list.length === 0;
     $("rentGrid").innerHTML = list.map(cardHTML).join("");
 }
@@ -793,7 +832,7 @@ function openProduct(id) {
         (p.description && p.description !== p.title ? '<p>' + esc(p.description) + '</p>' : "") +
         ((p.occasion || []).length ? '<div class="pill-row">' + p.occasion.map((o) => '<span class="pill">' + esc(o) + '</span>').join("") + '</div>' : "") +
         (isRental(p)
-            ? '<ul class="ticks"><li>Available on rent for your ceremony</li><li>Ask for the rent, deposit and free dates</li><li>Pick-up and return timing agreed on WhatsApp</li></ul>'
+            ? '<ul class="ticks"><li>Available on rent for your ceremony</li><li>The advance is returned in full when the item comes back</li><li>Pick-up and return timing agreed on WhatsApp</li></ul>'
             : '<ul class="ticks"><li>Handmade</li><li>Can be made in your colours</li><li>Safely bubble-packed</li><li>Bulk prices for 10+ pieces</li></ul>') +
         '<div class="modal-actions">' +
         '<a class="btn btn-green" target="_blank" rel="noopener" href="' + esc(waLink(itemMessage(p))) + '">' + (isRental(p) ? "Ask to rent on WhatsApp" : "Order on WhatsApp") + '</a>' +
