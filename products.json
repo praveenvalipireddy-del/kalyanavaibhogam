@@ -509,31 +509,31 @@
     "inStock": true
   },
   {
-    "id": "silver_chowki",
-    "title": "Royal Embossed Silver Foil Wedding Chowki (Pooja Peeta)",
-    "title_te": "వెండి ఫాయిల్ పెళ్లి పీట (పూజ పీట)",
+    "id": "pelli_peetalu",
+    "title": "Pelli Peetalu (Wedding Seat Boards), Pair",
+    "title_te": "పెళ్లి పీటలు (జత)",
     "category": "chowki",
     "categoryName": "Royal Wedding Chowki & Peeta",
-    "price": 600,
-    "priceNote": "per stool",
-    "badge": "Best Value",
-    "description": "Traditional square wooden stool wrapped with intricate embossed floral silver metal foil. Used for Pooja rituals, Ganapathi puja, and ceremonial bridal seating.",
-    "description_te": "పూల డిజైన్ ఉబ్బెత్తు వెండి ఫాయిల్‌తో చుట్టిన చతురస్రాకార చెక్క పీట. పూజలు, గణపతి పూజ, పెళ్లికూతురు కూర్చోవడానికి.",
+    "price": 350,
+    "priceMax": 650,
+    "priceNote": "per pair, by finish",
+    "badge": "Wedding Pair",
+    "description": "A pair of wedding seat boards (pelli peetalu). Wood finish ₹350, silver embossed ₹500 and gold ₹650 per pair.",
+    "description_te": "పెళ్లి పీటల జత. చెక్క రంగు ₹350, వెండి ఎంబాస్ ₹500, బంగారు రంగు ₹650 (జతకు).",
     "occasion": [
-      "Pooja",
       "Wedding",
-      "Housewarming"
+      "Pooja"
     ],
     "images": [
       {
-        "color": "Silver Foil (Top & Side Views)",
-        "url": "assets/products/clean_silver_chowki_0.jpg",
-        "thumb": "#9CA3AF"
+        "color": "Silver embossed",
+        "url": "assets/products/pelli_peetalu_silver.jpg",
+        "thumb": "#C0C0C0"
       },
       {
-        "color": "Side Profile & Legs",
-        "url": "assets/products/clean_silver_chowki_1.jpg",
-        "thumb": "#D1D5DB"
+        "color": "Wood finish",
+        "url": "assets/products/pelli_peetalu_wood.jpg",
+        "thumb": "#A0522D"
       }
     ],
     "inStock": true
