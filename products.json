@@ -285,7 +285,7 @@
       }
     ],
     "inStock": true,
-    "priceMax": 600
+    "priceMax": 550
   },
   {
     "id": "plate_kanyadanam",
@@ -293,8 +293,8 @@
     "title_te": "చేతితో పెయింట్ చేసిన కన్యాదానం పళ్లెం",
     "category": "thalis",
     "categoryName": "Aarti Thalis & Platters",
-    "price": null,
-    "priceNote": "",
+    "price": 1000,
+    "priceNote": "each",
     "badge": "New arrival",
     "description": "Decorated plate hand-painted with the bride's and groom's hands, finished with stone borders.",
     "description_te": "వధూవరుల చేతుల బొమ్మతో చేతితో పెయింట్ చేసి, రాళ్ల అంచులతో అలంకరించిన పళ్లెం.",
@@ -316,8 +316,8 @@
     "title_te": "ముగ్గు డిజైన్ అలంకరణ పళ్లెం",
     "category": "thalis",
     "categoryName": "Aarti Thalis & Platters",
-    "price": null,
-    "priceNote": "",
+    "price": 800,
+    "priceNote": "each",
     "badge": "New arrival",
     "description": "Yellow decorated plate with a rangoli centre and green and gold stone borders.",
     "description_te": "మధ్యలో ముగ్గు డిజైన్, ఆకుపచ్చ-బంగారు రాళ్ల అంచులతో పసుపు రంగు అలంకరణ పళ్లెం.",
@@ -340,11 +340,11 @@
     "title_te": "తామర రేకుల గంపలు",
     "category": "boxes",
     "categoryName": "Trousseau & Gift Boxes",
-    "price": null,
-    "priceNote": "",
+    "price": 2500,
+    "priceNote": "each",
     "badge": "Sale & rent",
-    "description": "Lotus-shaped gampa with petal edges and brocade finish, in three colour combinations. For sale, and also available on rent.",
-    "description_te": "రేకుల అంచులు, బ్రొకేడ్ ఫినిష్‌తో తామర ఆకారపు గంపలు, మూడు రంగుల కలయికల్లో. అమ్మకానికి, అద్దెకు కూడా లభిస్తాయి.",
+    "description": "Lotus-shaped gampa with petal edges and brocade finish. Available in 5 colours: red, green, yellow, pink and light pink. For sale, and also available on rent.",
+    "description_te": "రేకుల అంచులు, బ్రొకేడ్ ఫినిష్‌తో తామర ఆకారపు గంపలు. 5 రంగుల్లో లభిస్తాయి: ఎరుపు, ఆకుపచ్చ, పసుపు, గులాబీ, లేత గులాబీ. అమ్మకానికి, అద్దెకు కూడా లభిస్తాయి.",
     "occasion": [
       "wedding"
     ],
@@ -374,11 +374,11 @@
     "title_te": "అలంకరణ పూసల ప్యాకెట్లు",
     "category": "accessories",
     "categoryName": "Bridal Accessories",
-    "price": null,
-    "priceNote": "6 colours",
+    "price": 25,
+    "priceNote": "small pack to big pack",
     "badge": "New arrival",
-    "description": "Decorative bead packets for craft work, in six colours.",
-    "description_te": "క్రాఫ్ట్ పనికి అలంకరణ పూసల ప్యాకెట్లు, ఆరు రంగుల్లో.",
+    "description": "Decorative bead packets for craft work, in 6 colours: white, half white, red, green, blue and pink. Small pack ₹25, big pack ₹250.",
+    "description_te": "క్రాఫ్ట్ పనికి అలంకరణ పూసల ప్యాకెట్లు, 6 రంగుల్లో: తెలుపు, హాఫ్ వైట్, ఎరుపు, ఆకుపచ్చ, నీలం, గులాబీ. చిన్న ప్యాక్ ₹25, పెద్ద ప్యాక్ ₹250.",
     "occasion": [
       "wedding"
     ],
@@ -389,7 +389,8 @@
         "thumb": "#D4AF37"
       }
     ],
-    "inStock": true
+    "inStock": true,
+    "priceMax": 250
   },
   {
     "id": "stone_tiragali_hand_grinder_mvoc2xtg",
@@ -422,7 +423,7 @@
     "category": "pots",
     "categoryName": "Decorated Pots & Coconut Crafts",
     "price": 250,
-    "priceNote": "per pair",
+    "priceNote": "per pair, by design",
     "badge": "Custom Colors (₹250)",
     "description": "Handcrafted dried coconut halves (Kudakalu) decorated with rich silk fabrics, lustrous concentric pearl rings, and golden zardozi flowers. Essential for Pellikuthuru, Varalakshmi Pooja, and Haldi ceremonies.",
     "description_te": "పట్టు వస్త్రం, మెరిసే ముత్యాల వలయాలు, బంగారు జర్దోసి పువ్వులతో అలంకరించిన ఎండు కొబ్బరి కుడకలు. పెళ్లికూతురు, వరలక్ష్మీ పూజ, పసుపు వేడుకలకు తప్పనిసరి.",
@@ -454,7 +455,8 @@
         "thumb": "#9D174D"
       }
     ],
-    "inStock": true
+    "inStock": true,
+    "priceMax": 550
   },
   {
     "id": "kalash_pots",
@@ -661,7 +663,7 @@
     "title_te": "హృదయాకారపు పెళ్లి చీర & సారె పళ్లెం",
     "category": "thalis",
     "categoryName": "Designer Thalis & Platters",
-    "price": 650,
+    "price": 300,
     "priceNote": "per platter",
     "badge": "Bridal Trousseau",
     "description": "Heart-shaped luxury golden textured platter lined with red raw silk piping and floral crystal brooch for bridal saree, wedding jewellery, and gift display.",
@@ -711,9 +713,9 @@
     "title_te": "వెండి ఫాయిల్ పెళ్లి పీట (పూజ పీట)",
     "category": "chowki",
     "categoryName": "Royal Wedding Chowki & Peeta",
-    "price": 200,
+    "price": 600,
     "priceNote": "per stool",
-    "badge": "Best Value (₹200)",
+    "badge": "Best Value",
     "description": "Traditional square wooden stool wrapped with intricate embossed floral silver metal foil. Used for Pooja rituals, Ganapathi puja, and ceremonial bridal seating.",
     "description_te": "పూల డిజైన్ ఉబ్బెత్తు వెండి ఫాయిల్‌తో చుట్టిన చతురస్రాకార చెక్క పీట. పూజలు, గణపతి పూజ, పెళ్లికూతురు కూర్చోవడానికి.",
     "occasion": [
@@ -741,7 +743,7 @@
     "title_te": "నెమలి డిజైన్ పెళ్లి పీట",
     "category": "chowki",
     "categoryName": "Royal Wedding Chowki & Peeta",
-    "price": 1100,
+    "price": 800,
     "priceNote": "per stool",
     "badge": "Hand Embossed",
     "description": "Magnificent ceremonial wooden stool featuring golden meenakari foil work with vibrant emerald and ruby colored peacock medallion. Used for Pelli Peeta rituals and Ganapathi Pooja.",
@@ -766,7 +768,7 @@
     "title_te": "శుభమస్తు తెలుగు పెళ్లి అడ్డ తెర (తెరసెల్ల)",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
-    "price": 490,
+    "price": 250,
     "priceNote": "per piece",
     "badge": "Sacred Ritual",
     "description": "Traditional printed silk-satin wedding partition cloth (Adda Thera / Terasila) inscribed with 'శుభమస్తు' (Subhamasthu) and auspicious temple floral borders, held before Jeelakarra Bellam.",
@@ -814,7 +816,7 @@
     "title_te": "సాంప్రదాయ వక్క కత్తెర (అడకత్తెర)",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
-    "price": 320,
+    "price": 250,
     "priceNote": "per piece",
     "badge": "Ritual Essential",
     "description": "Polished heavy-duty traditional steel/brass finish betel nut cutter (Sarota/Kathi) required for traditional Hindu and South Indian wedding ritual ceremonies.",
@@ -894,7 +896,7 @@
     "title_te": "బంగారు జరీ అంచుతో రాణీ పింక్ నెట్ పెళ్లికూతురు చున్నీ",
     "category": "accessories",
     "categoryName": "Bridal Accessories & Silver",
-    "price": 450,
+    "price": 250,
     "priceNote": "per chunri",
     "badge": "Gold Zari",
     "description": "Graceful hot pink soft net dupatta / chunri decorated with gold foil butties and intricate scalloped metallic lace. Used for Mata ki Chowki, Bridal Chadar, or Phoolon ki Chadar.",
@@ -919,11 +921,11 @@
     "title_te": "బనారసి బ్రొకేడ్ & వెదురు పెళ్లి సారె పెట్టెలు",
     "category": "boxes",
     "categoryName": "Trousseau & Gift Boxes",
-    "price": 490,
-    "priceNote": "starting price",
+    "price": 350,
+    "priceNote": "by size",
     "badge": "Royal Trousseau",
-    "description": "Natural hand-woven bamboo boxes paired with gold-butta red banarasi brocade shagun gift boxes with silk fringe tassels and gota patti borders.",
-    "description_te": "చేతితో అల్లిన వెదురు పెట్టెలు, బంగారు బుటా ఎరుపు బనారసి బ్రొకేడ్ కానుక పెట్టెలు, పట్టు కుచ్చులు, గోటా అంచులతో.",
+    "description": "Natural hand-woven bamboo boxes paired with gold-butta red banarasi brocade shagun gift boxes with silk fringe tassels and gota patti borders. Sizes: very small ₹350 (with decoration), small ₹400, medium ₹800, big ₹1,000. Other colours available.",
+    "description_te": "చేతితో అల్లిన వెదురు పెట్టెలు, బంగారు బుటా ఎరుపు బనారసి బ్రొకేడ్ కానుక పెట్టెలు, పట్టు కుచ్చులు, గోటా అంచులతో. సైజులు: చాలా చిన్నది ₹350 (డెకరేషన్‌తో), చిన్నది ₹400, మధ్యది ₹800, పెద్దది ₹1,000. ఇతర రంగులు కూడా లభిస్తాయి.",
     "occasion": [
       "Wedding",
       "Trousseau",
@@ -936,12 +938,13 @@
         "thumb": "#DC2626"
       },
       {
-        "color": "3-Tier Stacked Banarasi Silk Boxes (₹990)",
+        "color": "3-Tier Stacked Banarasi Silk Boxes",
         "url": "assets/products/clean_trousseau_boxes_stacked_1.jpg",
         "thumb": "#047857"
       }
     ],
-    "inStock": true
+    "inStock": true,
+    "priceMax": 1000
   },
   {
     "id": "shagun_net_basket",
